@@ -6,7 +6,7 @@
   <meta name="description" content="Découvrez Near, un projet suisse de tablette pour les aînés. Messages, photos et appels s’adaptent à la façon dont votre proche entend, voit, parle et utilise l’écran.">
   <meta name="theme-color" content="#1e6b4f"><title>Near — Rester proche, au quotidien</title>
   <link rel="icon" href="assets/favicon.png"><link rel="preload" href="assets/fraunces.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/lexend.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261202-coherence"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=4"><script src="app.js?v=20261202-choix" type="module"></script><script src="motion.js" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261202-coherence"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=5"><script src="app.js?v=20261202-gestes" type="module"></script><script src="motion.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -121,27 +121,43 @@
       </div>
     <div class="adapt-example" id="adapt-example" aria-live="polite" aria-atomic="true">
       <div data-example="hearing">
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-sender"><svg aria-hidden="true"><use href="#i-mic"/></svg> Message vocal d’Alice</div><div class="sample-wave" aria-hidden="true"><i style="--amplitude:12px"></i><i style="--amplitude:20px"></i><i style="--amplitude:34px"></i><i style="--amplitude:16px"></i><i style="--amplitude:43px"></i><i style="--amplitude:56px"></i><i style="--amplitude:26px"></i><i style="--amplitude:16px"></i><i style="--amplitude:32px"></i><i style="--amplitude:50px"></i><i style="--amplitude:40px"></i><i style="--amplitude:18px"></i><i style="--amplitude:28px"></i><i style="--amplitude:16px"></i><i style="--amplitude:10px"></i></div><div class="sample-paper">Je passe dimanche.<br>On goûte ensemble ?</div></div></div>
+        <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
+          <div class="voice-track"><svg aria-hidden="true"><use href="#i-mic"/></svg><span class="wave-bars"><i style="height:12px"></i><i style="height:19px"></i><i style="height:30px"></i><i style="height:14px"></i><i style="height:38px"></i><i style="height:49px"></i><i style="height:21px"></i><i style="height:16px"></i><i style="height:32px"></i><i style="height:40px"></i><i style="height:22px"></i><i style="height:12px"></i></span></div>
+          <div class="spoken-note"><strong>Alice</strong><span>Je passe dimanche.</span></div>
+        </div></div>
         <h3>Lire un message vocal</h3>
         <p>La tablette vibre à l’arrivée d’un message. Si Jeanne n’entend plus, elle peut lire les mots d’Alice à son rythme.</p>
       </div>
       <div data-example="speech" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-sender"><svg aria-hidden="true"><use href="#i-chat"/></svg> Répondre à Alice</div><div class="sample-choices"><b>Je vais bien</b><b>Je pense à toi</b></div></div></div>
+        <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
+          <div class="question-note">Alice demande des nouvelles.</div>
+          <div class="reply-slips"><span>Je pense à toi</span><b>Je vais bien <svg aria-hidden="true"><use href="#i-check"/></svg><svg class="gesture-finger" aria-hidden="true"><use href="#i-hand"/></svg></b></div>
+          <div class="confirm-note"><svg aria-hidden="true"><use href="#i-send"/></svg> Envoyer à Alice ?</div>
+        </div></div>
         <h3>Répondre en touchant une phrase</h3>
         <p>Quand parler est difficile, Jeanne peut choisir une réponse écrite. Elle confirme les mots qu’elle souhaite envoyer.</p>
       </div>
       <div data-example="sight" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-clock">14 h 30</div><div class="sample-spoken"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Il est quatorze heures trente. »</div></div></div>
-        <h3>Entendre ce qui est affiché</h3>
-        <p>Si Jeanne distingue mal les chiffres, toucher l’heure permet de l’entendre. Son profil peut aussi renforcer le contraste.</p>
+        <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
+          <div class="station-face"><svg aria-hidden="true"><use href="#i-music"/></svg><b>Option Musique</b><div class="station-dial"><i></i></div></div>
+          <div class="station-voice"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Option Musique »</div>
+        </div></div>
+        <h3>Reconnaître sa station à l’oreille</h3>
+        <p>Quand Jeanne choisit une radio, la tablette annonce le nom de la station avant que la musique commence.</p>
       </div>
       <div data-example="hands" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-question">Répondre à Alice ?</div><div class="sample-choices"><b><svg aria-hidden="true"><use href="#i-close"/></svg> Non</b><b><svg aria-hidden="true"><use href="#i-check"/></svg> Oui</b></div></div></div>
+        <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
+          <div class="question-note">Répondre à Alice ?</div>
+          <div class="tap-targets"><span><svg aria-hidden="true"><use href="#i-close"/></svg> Non</span><b><svg aria-hidden="true"><use href="#i-check"/></svg> Oui<svg class="gesture-finger" aria-hidden="true"><use href="#i-hand"/></svg></b></div>
+        </div></div>
         <h3>Toucher sans viser précisément</h3>
         <p>Deux grandes zones espacées facilitent le choix. Le bouton accepte un doigt qui glisse légèrement.</p>
       </div>
       <div data-example="memory" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-prompt"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Touchez Suivante pour continuer. »</div><div class="sample-next">Suivante <svg aria-hidden="true"><use href="#i-arrow"/></svg></div></div></div>
+        <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
+          <div class="guidance-line"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Touchez Suivante. »</div>
+          <div class="next-step">Suivante <svg aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        </div></div>
         <h3>Retrouver la consigne à chaque étape</h3>
         <p>Si Jeanne oublie la suite, l’assistante répète le geste à faire. Les mêmes mots l’aident à retrouver son repère.</p>
       </div>

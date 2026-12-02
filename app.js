@@ -10,8 +10,22 @@ choices.forEach(choice => choice.addEventListener('click', () => {
   examples.forEach(panel => {
     panel.hidden = panel.dataset.example !== choice.dataset.phrase;
     panel.toggleAttribute('data-play', !panel.hidden);
+    if (!panel.hidden) {
+      panel.getAnimations({ subtree: true }).forEach(animation => { animation.currentTime = 0; });
+    }
   });
 }));
+
+const firstExample = examples.find(panel => !panel.hidden);
+if (firstExample && 'IntersectionObserver' in window) {
+  const onView = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      firstExample.setAttribute('data-play', '');
+      onView.disconnect();
+    }
+  }, { threshold: .5 });
+  onView.observe(firstExample);
+}
 
 setupDemoNavigation();
 

@@ -3,6 +3,16 @@ import { setupDemoNavigation } from './demo-navigation.js?v=20261113-music3';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
+const choices = $$('[data-phrase]');
+const examples = $$('[data-example]');
+choices.forEach(choice => choice.addEventListener('click', () => {
+  choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+  examples.forEach(panel => {
+    panel.hidden = panel.dataset.example !== choice.dataset.phrase;
+    panel.toggleAttribute('data-play', !panel.hidden);
+  });
+}));
+
 setupDemoNavigation();
 
 $('.menu-toggle').addEventListener('click', () => {
@@ -14,8 +24,8 @@ $('#nav-links').addEventListener('click', (event) => { if(event.target.closest('
 document.addEventListener('keydown', event => { if (event.key === 'Escape') { $('#nav-links').classList.remove('open'); $('.menu-toggle').setAttribute('aria-expanded', 'false'); $('.menu-toggle').setAttribute('aria-label', 'Ouvrir le menu'); } });
 
 const dialogContent = {
-  privacy: '<h2>Vos données sur ce site</h2><p>Aucun traceur publicitaire, aucune mesure d’audience, aucun formulaire. Polices, images et voix sont fournies avec le site.</p><p>La démo est fictive : elle n’utilise pas votre micro, n’appelle aucun service d’IA et n’envoie aucun message.</p><p>Le bouton de contact ouvre votre messagerie avec l’adresse de Marvin. Vous choisissez ensuite de lui envoyer votre message. Vous pouvez aussi lui écrire pour demander la suppression de vos données.</p>',
-  legal: '<h2>Near, un projet en développement.</h2><p>Ce site présente Near et sa démonstration. Le projet prépare ses essais. Le tarif et les conditions de mise à disposition de la tablette restent à confirmer.</p><p>Jeanne et Alice sont des personnages fictifs. Les images et les voix illustrent un exemple de conversation familiale.</p><p>Contact : Marvin — Marvinnussberger@gmail.com.</p>'
+  privacy: '<h2>Vos données sur ce site</h2><p>Aucun traceur publicitaire, aucune mesure d’audience, aucun formulaire. Polices, images et voix sont fournies avec le site.</p><p>La démo est fictive : elle n’utilise pas votre micro, n’appelle aucun service d’IA et n’envoie aucun message.</p><p>Le bouton de contact ouvre votre messagerie. Vous pouvez écrire à l’équipe Near pour poser une question ou demander la suppression de vos données.</p>',
+  legal: '<h2>Near, un projet en développement.</h2><p>Ce site présente Near et sa démonstration. Le projet prépare ses essais. Le tarif et les conditions de mise à disposition de la tablette restent à confirmer.</p><p>Jeanne et Alice sont des personnages fictifs. Les images et les voix illustrent un exemple de conversation familiale.</p><p><a href="mailto:Marvinnussberger@gmail.com">Contacter l’équipe Near</a></p>'
 };
 $$('[data-dialog]').forEach(button => button.addEventListener('click', () => { pauseDemo(); $('#dialog-content').innerHTML = dialogContent[button.dataset.dialog]; $('#info-dialog').showModal(); }));
 $('.dialog-close').addEventListener('click', () => $('#info-dialog').close());

@@ -6,7 +6,7 @@
   <meta name="description" content="Découvrez Near, un projet suisse de tablette pour les aînés. Messages, photos et appels s’adaptent à la façon dont votre proche entend, voit, parle et utilise l’écran.">
   <meta name="theme-color" content="#1e6b4f"><title>Near — Rester proche, au quotidien</title>
   <link rel="icon" href="assets/favicon.png"><link rel="preload" href="assets/fraunces.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/lexend.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261202-coherence"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=2"><script src="app.js?v=20261202-capacites" type="module"></script><script src="motion.js" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261202-coherence"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=4"><script src="app.js?v=20261202-choix" type="module"></script><script src="motion.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -35,7 +35,7 @@
 </defs></svg>
 <header class="header"><div class="nav wrap">
   <a class="brand" href="#" aria-label="Near, accueil"><img class="near-logo" src="assets/near-logo.svg" alt="" aria-hidden="true"><span>Near<span class="brand-dot">.</span></span></a>
-  <nav aria-label="Navigation principale" id="nav-links"><a href="#demo">La démo</a><a href="#intelligence">Pour chacun</a><a href="#quotidien">Au quotidien</a><a href="#questions">FAQ</a></nav>
+  <nav aria-label="Navigation principale" id="nav-links"><a href="#demo">La démo</a><a href="#intelligence">Pour chacun</a><a href="#questions">FAQ</a></nav>
   <a class="button small nav-contact" href="mailto:Marvinnussberger@gmail.com?subject=Parlons%20de%20Near">Parlons-en <svg><use href="#i-arrow"/></svg></a>
   <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
 </div></header>
@@ -107,44 +107,48 @@
   <div class="wrap">
     <header class="ability-intro">
       <div>
-        <h2 id="adapt-title">Une tablette adaptée<br><em>à ses capacités.</em></h2>
-        <p>La famille répond à cinq questions pour ajuster la tablette, puis peut modifier ces réglages depuis son téléphone.</p>
+        <h2 id="adapt-title">Une même conversation.<br><em>À sa façon.</em></h2>
+        <p>Explorez ce qui change pour votre proche. Ces cinq réglages se combinent et se modifient depuis l’application famille.</p>
       </div>
-      <div class="ability-portrait" aria-hidden="true"></div>
+
     </header>
-    <dl class="ability-list">
-      <div><dt><svg aria-hidden="true"><use href="#i-sound"/></svg>Audition</dt><dd>Quand un vocal arrive, la tablette peut vibrer et afficher les mots du proche.</dd></div>
-      <div><dt><svg aria-hidden="true"><use href="#i-chat"/></svg>Parole</dt><dd>Si parler est difficile, la personne choisit une phrase comme « Je pense à toi » et confirme son envoi.</dd></div>
-      <div><dt><svg aria-hidden="true"><use href="#i-eye"/></svg>Vue</dt><dd>Un contraste renforcé facilite la lecture. Toucher l’heure permet aussi de l’entendre.</dd></div>
-      <div><dt><svg aria-hidden="true"><use href="#i-hand"/></svg>Gestes</dt><dd>Les grands boutons espacés acceptent un doigt qui glisse légèrement.</dd></div>
-      <div><dt><svg aria-hidden="true"><use href="#i-reset"/></svg>Mémoire</dt><dd>À chaque étape, l’assistante peut redire le geste à faire, par exemple « Touchez Suivante ».</dd></div>
-    </dl>
+      <div class="adapt-options" role="group" aria-label="Choisir une adaptation à explorer">
+        <button type="button" data-phrase="hearing" aria-controls="adapt-example" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sound"/></svg> Audition</button>
+        <button type="button" data-phrase="speech" aria-controls="adapt-example" aria-pressed="false"><svg aria-hidden="true"><use href="#i-chat"/></svg> Parole</button>
+        <button type="button" data-phrase="sight" aria-controls="adapt-example" aria-pressed="false"><svg aria-hidden="true"><use href="#i-eye"/></svg> Vue</button>
+        <button type="button" data-phrase="hands" aria-controls="adapt-example" aria-pressed="false"><svg aria-hidden="true"><use href="#i-hand"/></svg> Gestes</button>
+        <button type="button" data-phrase="memory" aria-controls="adapt-example" aria-pressed="false"><svg aria-hidden="true"><use href="#i-reset"/></svg> Mémoire</button>
+      </div>
+    <div class="adapt-example" id="adapt-example" aria-live="polite" aria-atomic="true">
+      <div data-example="hearing">
+        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-sender"><svg aria-hidden="true"><use href="#i-mic"/></svg> Message vocal d’Alice</div><div class="sample-wave" aria-hidden="true"><i style="--amplitude:12px"></i><i style="--amplitude:20px"></i><i style="--amplitude:34px"></i><i style="--amplitude:16px"></i><i style="--amplitude:43px"></i><i style="--amplitude:56px"></i><i style="--amplitude:26px"></i><i style="--amplitude:16px"></i><i style="--amplitude:32px"></i><i style="--amplitude:50px"></i><i style="--amplitude:40px"></i><i style="--amplitude:18px"></i><i style="--amplitude:28px"></i><i style="--amplitude:16px"></i><i style="--amplitude:10px"></i></div><div class="sample-paper">Je passe dimanche.<br>On goûte ensemble ?</div></div></div>
+        <h3>Lire un message vocal</h3>
+        <p>La tablette vibre à l’arrivée d’un message. Si Jeanne n’entend plus, elle peut lire les mots d’Alice à son rythme.</p>
+      </div>
+      <div data-example="speech" hidden>
+        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-sender"><svg aria-hidden="true"><use href="#i-chat"/></svg> Répondre à Alice</div><div class="sample-choices"><b>Je vais bien</b><b>Je pense à toi</b></div></div></div>
+        <h3>Répondre en touchant une phrase</h3>
+        <p>Quand parler est difficile, Jeanne peut choisir une réponse écrite. Elle confirme les mots qu’elle souhaite envoyer.</p>
+      </div>
+      <div data-example="sight" hidden>
+        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-clock">14 h 30</div><div class="sample-spoken"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Il est quatorze heures trente. »</div></div></div>
+        <h3>Entendre ce qui est affiché</h3>
+        <p>Si Jeanne distingue mal les chiffres, toucher l’heure permet de l’entendre. Son profil peut aussi renforcer le contraste.</p>
+      </div>
+      <div data-example="hands" hidden>
+        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-question">Répondre à Alice ?</div><div class="sample-choices"><b><svg aria-hidden="true"><use href="#i-close"/></svg> Non</b><b><svg aria-hidden="true"><use href="#i-check"/></svg> Oui</b></div></div></div>
+        <h3>Toucher sans viser précisément</h3>
+        <p>Deux grandes zones espacées facilitent le choix. Le bouton accepte un doigt qui glisse légèrement.</p>
+      </div>
+      <div data-example="memory" hidden>
+        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-prompt"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Touchez Suivante pour continuer. »</div><div class="sample-next">Suivante <svg aria-hidden="true"><use href="#i-arrow"/></svg></div></div></div>
+        <h3>Retrouver la consigne à chaque étape</h3>
+        <p>Si Jeanne oublie la suite, l’assistante répète le geste à faire. Les mêmes mots l’aident à retrouver son repère.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-
-<section class="section wrap daily-gallery" id="quotidien" aria-labelledby="quotidien-title">
-  <h2 id="quotidien-title">Une journée <em>avec Near.</em></h2>
-  <div class="daily-scenes">
-    <article class="daily-radio">
-      <div class="scene-art" aria-hidden="true"><div class="radio-set"><i></i><b></b></div></div>
-      <h3>Un air familier</h3><p>Jeanne écoute la radio ou une chanson choisie par sa famille.</p>
-    </article>
-    <article class="daily-books">
-      <div class="scene-art" aria-hidden="true"><div class="open-book"><i></i><i></i></div></div>
-      <h3>Le plaisir d’un livre</h3><p>Elle écoute la suite de son livre audio ou tourne les pages à son rythme.</p>
-    </article>
-    <article class="daily-weather">
-      <div class="scene-art" aria-hidden="true"><div class="weather-paper"><i></i><b></b></div><span class="weather-sun"></span></div>
-      <h3>Les nouvelles du jour</h3><p>Jeanne parcourt les titres du journal et consulte la météo des trois prochains jours.</p>
-    </article>
-    <article class="daily-reminder">
-      <div class="scene-art" aria-hidden="true"><div class="reminder-slip"><b>14 h</b><i></i></div></div>
-      <h3>Un rappel d’Alice</h3><p>À 14 heures, la tablette affiche son message « Pense à prendre ton sac ».</p>
-    </article>
-  </div>
-  <p class="agenda-note">Un agenda est en développement pour permettre aux proches et aux soignants de dicter une visite ou un rendez-vous.</p>
-</section>
 
 <section class="help-section" id="questions" aria-labelledby="faq-title">
   <div class="wrap help-layout">
@@ -159,8 +163,8 @@
     <aside class="trial-invite" id="contact" aria-labelledby="trial-title">
       <img class="trial-photo" src="assets/mini-tablette-near-logo-1536.jpg" srcset="assets/mini-tablette-near-logo-900.jpg 900w, assets/mini-tablette-near-logo-1536.jpg 1536w" sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1200px) 43vw, 500px" decoding="async" alt="Une femme assise dans son fauteuil utilise la mini-tablette Near posée sur ses genoux." loading="lazy" width="1536" height="1024">
       <h2 id="trial-title">Envie d’essayer <em>Near ?</em></h2>
-      <p>Near prépare ses essais à domicile et en établissement médico-social. Écrivez à Marvin pour participer ou poser une question.</p>
-      <a class="button peach-button" href="mailto:Marvinnussberger@gmail.com?subject=Parlons%20de%20Near">Écrire à Marvin</a>
+      <p>L’équipe Near prépare ses essais à domicile et en établissement médico-social. Écrivez-nous pour participer ou poser une question.</p>
+      <a class="button peach-button" href="mailto:Marvinnussberger@gmail.com?subject=Parlons%20de%20Near">Écrire à l’équipe Near</a>
     </aside>
   </div>
 </section>

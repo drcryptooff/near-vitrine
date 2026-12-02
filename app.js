@@ -6,6 +6,7 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const choices = $$('[data-phrase]');
 const examples = $$('[data-example]');
 choices.forEach(choice => choice.addEventListener('click', () => {
+  stopReading();
   choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
   examples.forEach(panel => {
     panel.hidden = panel.dataset.example !== choice.dataset.phrase;
@@ -15,6 +16,28 @@ choices.forEach(choice => choice.addEventListener('click', () => {
     }
   });
 }));
+
+const reading = $('#sight-voice');
+const listenButton = $('.listen-example');
+const listenLabel = listenButton.querySelector('span');
+
+function stopReading() {
+  reading.pause();
+  reading.currentTime = 0;
+  listenLabel.textContent = 'Écouter l’assistante';
+}
+
+listenButton.addEventListener('click', () => {
+  if (!reading.paused) return stopReading();
+  pauseDemo();
+  reading.play().catch(error => {
+    if (error.name !== 'AbortError') listenLabel.textContent = 'Réessayer la lecture';
+  });
+});
+reading.addEventListener('play', () => { listenLabel.textContent = 'Arrêter la lecture'; });
+reading.addEventListener('ended', stopReading);
+$('#demo-audio').addEventListener('play', stopReading);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopReading(); });
 
 const firstExample = examples.find(panel => !panel.hidden);
 if (firstExample && 'IntersectionObserver' in window) {

@@ -1,3 +1,26 @@
+.project-progress { padding-block: clamp(32px, 4vw, 64px) clamp(54px, 7vw, 96px); }
+.progress-intro { display: flex; align-items: baseline; gap: clamp(20px, 5vw, 80px); flex-wrap: wrap; }
+.progress-intro h2 { font-size: clamp(34px, 4vw, 60px); line-height: 1.1; letter-spacing: -.04em; }
+.progress-intro p { flex: 1 1 300px; max-width: 52ch; }
+.project-progress p { font-size: 16px; line-height: 1.55; }
+.project-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 32px 0 0; padding: 0; list-style: none; }
+.project-path li { position: relative; padding-right: clamp(18px, 3vw, 52px); }
+.project-path li:not(:last-child)::before { content: ""; position: absolute; left: 24px; right: 0; top: 25px; border-top: 2px solid #829983; }
+.project-path li[aria-current]::before { border-top-style: dashed; }
+.path-mark { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #91a392; color: #385744; background: var(--paper); }
+.project-path li[aria-current] .path-mark { background: #255c46; color: white; box-shadow: 0 0 0 5px #dee9d9; }
+.project-path h3 { margin: 17px 0 8px; font-size: clamp(23px, 2.3vw, 32px); line-height: 1.14; }
+.project-path a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; color: #265b45; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 680px) {
+  .project-path { display: block; }
+  .project-path li { display: grid; grid-template-columns: 46px 1fr; gap: 15px; padding: 0 0 25px; }
+  .project-path li:last-child { padding-bottom: 0; }
+  .project-path li:not(:last-child)::before { inset: 22px auto 0 22px; border: 0; border-left: 2px solid #829983; }
+  .project-path li[aria-current]::before { border-left-style: dashed; }
+  .project-path h3 { margin-top: 6px; }
+  .path-mark { width: 46px; height: 46px; }
+}
+
 .ability-section {
   padding-block: clamp(42px, 6vw, 86px);
   background: #f7f4ec;
@@ -33,13 +56,13 @@
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: .22;
   background-image: radial-gradient(#608171 1px, transparent 1px); background-size: 13px 13px;
 }
-.voice-track,.confirm-note,.station-voice,.guidance-line,.next-step,.tap-targets > *,.reply-slips > * {
+.voice-track,.confirm-note,.listen-example,.guidance-line,.next-step,.tap-targets > *,.reply-slips > * {
   display: flex; align-items: center; justify-content: center; gap: 10px;
 }
 .voice-track { padding: 6px 22px; border-radius: 40px; background: #315c47; color: white; transform: rotate(-4deg) translateX(-10%); }
 .wave-bars { display: flex; align-items: center; gap: 4px; }
 .wave-bars i { display: block; width: 3px; border-radius: 99px; background: #e2f0b6; }
-.spoken-note,.reply-slips span,.reply-slips b,.guidance-line,.station-voice,.confirm-note {
+.spoken-note,.reply-slips span,.reply-slips b,.guidance-line,.listen-example,.confirm-note {
   background: #fffdf5; border-radius: 16px 16px 16px 3px; box-shadow: 0 5px 12px #183b3015;
 }
 .spoken-note { padding: 14px 22px; transform: translateX(6%); }
@@ -49,18 +72,19 @@
 .reply-slips,.tap-targets { display: flex; gap: 12px; }
 .reply-slips > *,.tap-targets > *,.next-step { position: relative; border-radius: 10px; padding: 15px; font: 600 16px/1.3 var(--sans); }
 .reply-slips b,.tap-targets b,.next-step { background: #225c42; color: white; }
-.confirm-note,.station-voice { padding: 10px 15px; font-size: 16px; }
+.confirm-note,.listen-example { padding: 10px 15px; font-size: 16px; }
 .gesture-stage .gesture-finger {
   position: absolute; bottom: -14px; right: 2px; width: 34px; height: 34px;
   fill: #ffe5bb; stroke: #354436; stroke-width: 1.6; transform: rotate(-17deg);
   filter: drop-shadow(0 2px 1px #11291b33);
 }
 [data-example="sight"] { --scene-color: #e5e7dc; }
-.station-face { width: min(100%, 260px); padding: 18px; color: #171c16; background: #fffdf4; border: 3px solid #252f23; border-radius: 15px; box-shadow: 3px 4px 0 #252f23; }
-.station-face b { margin-left: 8px; font-size: clamp(20px, 2vw, 28px); }
-.station-dial { position: relative; margin-top: 12px; height: 16px; border-bottom: 2px solid; background: repeating-linear-gradient(90deg,#536150 0 2px,transparent 2px 9px); }
-.station-dial i { position: absolute; left: 68%; top: -4px; height: 23px; width: 6px; background: #222b20; border: 1px solid #fff; }
-.station-voice { border-radius: 22px; }
+.letter-note { background: #fffdf6; width: min(100%, 330px); padding: 18px 22px; border-radius: 17px 17px 17px 4px; box-shadow: 0 5px 14px #183b3018; }
+.letter-note strong { display: block; margin-bottom: 5px; color: #355d49; font-size: 15px; }
+.letter-note span { font: 500 clamp(22px, 2.3vw, 30px)/1.2 var(--serif); }
+.listen-example { min-height: 46px; border-radius: 24px; background: #245d49; color: white; cursor: pointer; }
+.voice-track { transform: none; flex-wrap: wrap; }
+.voice-track strong { font-weight: 500; }
 [data-example="hands"] { --scene-color: #c4dbe4; }
 .tap-targets { width: min(100%, 340px); gap: 16px; }
 .tap-targets > * { flex: 1; min-height: 75px; font-size: 21px; }
@@ -73,12 +97,10 @@
   [data-play] .wave-bars i:nth-child(even) { animation-delay: .12s; }
   [data-play] .spoken-note { animation: near-appear .45s .7s both; }
   [data-play] .gesture-finger { animation: near-tap 1.25s ease-out both; }
-  [data-play] .confirm-note,[data-play] .station-voice { animation: near-appear .4s .95s both; }
+  [data-play] .confirm-note { animation: near-appear .4s .95s both; }
   [data-play] .tap-targets .gesture-finger { animation: near-drift 1.8s ease-in-out both; }
   [data-play] .tap-targets b { animation: near-highlight .55s 1.5s; }
   [data-play] .next-step,[data-play] .guidance-line svg { animation: near-highlight .85s .4s 2; }
-  [data-play] .station-dial i { animation: near-tune .9s ease-out both; }
-  @keyframes near-tune { from { left: 18%; } to { left: 68%; } }
   @keyframes near-sound { from { scale: 1 .3; } to { scale: 1 1; } }
   @keyframes near-appear { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0; } }
   @keyframes near-tap { 0% { opacity: 0; translate: 14px 18px; } 65% { opacity: 1; translate: -3px -4px; } 100% { translate: 0; } }

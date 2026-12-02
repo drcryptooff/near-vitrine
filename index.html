@@ -6,7 +6,7 @@
   <meta name="description" content="Découvrez Near, un projet suisse de tablette pour les aînés. Messages, photos et appels s’adaptent à la façon dont votre proche entend, voit, parle et utilise l’écran.">
   <meta name="theme-color" content="#1e6b4f"><title>Near — Rester proche, au quotidien</title>
   <link rel="icon" href="assets/favicon.png"><link rel="preload" href="assets/fraunces.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/lexend.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261202-coherence"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=5"><script src="app.js?v=20261202-gestes" type="module"></script><script src="motion.js" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261202-coherence"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=6"><script src="app.js?v=20261202-lecture" type="module"></script><script src="motion.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -35,7 +35,7 @@
 </defs></svg>
 <header class="header"><div class="nav wrap">
   <a class="brand" href="#" aria-label="Near, accueil"><img class="near-logo" src="assets/near-logo.svg" alt="" aria-hidden="true"><span>Near<span class="brand-dot">.</span></span></a>
-  <nav aria-label="Navigation principale" id="nav-links"><a href="#demo">La démo</a><a href="#intelligence">Pour chacun</a><a href="#questions">FAQ</a></nav>
+  <nav aria-label="Navigation principale" id="nav-links"><a href="#demo">La démo</a><a href="#projet">Le projet</a><a href="#intelligence">Pour chacun</a><a href="#questions">FAQ</a></nav>
   <a class="button small nav-contact" href="mailto:Marvinnussberger@gmail.com?subject=Parlons%20de%20Near">Parlons-en <svg><use href="#i-arrow"/></svg></a>
   <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
 </div></header>
@@ -103,6 +103,28 @@
 </div></section>
 
 
+<section class="project-progress wrap" id="projet" aria-labelledby="progress-title">
+  <div class="progress-intro">
+    <h2 id="progress-title">Où en est <em>Near ?</em></h2>
+    <p>Le prototype permet déjà d’échanger en famille. L’équipe prépare maintenant les premiers essais en situation réelle.</p>
+  </div>
+  <ol class="project-path">
+    <li>
+      <span class="path-mark"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+      <div><h3>Le prototype fonctionne</h3><p>Depuis son téléphone, un proche peut envoyer une photo. Sur la tablette, la personne peut l’ouvrir, écouter le message et répondre.</p></div>
+    </li>
+    <li aria-current="step">
+      <span class="path-mark"><svg aria-hidden="true"><use href="#i-people"/></svg></span>
+      <div><h3>Les essais se préparent</h3><p>À domicile et en EMS, l’équipe veut observer des gestes simples. La personne reconnaît-elle qui a écrit ? Trouve-t-elle comment répondre ?</p>
+      <a href="mailto:Marvinnussberger@gmail.com?subject=Participer%20aux%20essais%20Near">Participer aux essais <span aria-hidden="true">↗</span></a></div>
+    </li>
+    <li>
+      <span class="path-mark"><svg aria-hidden="true"><use href="#i-hand"/></svg></span>
+      <div><h3>Après les premiers retours</h3><p>Les familles et les équipes sur place aideront à repérer les consignes à simplifier et les gestes qui demandent encore de l’aide.</p></div>
+    </li>
+  </ol>
+</section>
+
 <section class="ability-section" id="intelligence" aria-labelledby="adapt-title">
   <div class="wrap">
     <header class="ability-intro">
@@ -122,39 +144,41 @@
     <div class="adapt-example" id="adapt-example" aria-live="polite" aria-atomic="true">
       <div data-example="hearing">
         <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
-          <div class="voice-track"><svg aria-hidden="true"><use href="#i-mic"/></svg><span class="wave-bars"><i style="height:12px"></i><i style="height:19px"></i><i style="height:30px"></i><i style="height:14px"></i><i style="height:38px"></i><i style="height:49px"></i><i style="height:21px"></i><i style="height:16px"></i><i style="height:32px"></i><i style="height:40px"></i><i style="height:22px"></i><i style="height:12px"></i></span></div>
-          <div class="spoken-note"><strong>Alice</strong><span>Je passe dimanche.</span></div>
+          <div class="voice-track"><strong>Alice parle</strong><svg aria-hidden="true"><use href="#i-mic"/></svg><span class="wave-bars"><i style="height:12px"></i><i style="height:19px"></i><i style="height:30px"></i><i style="height:14px"></i><i style="height:38px"></i><i style="height:49px"></i><i style="height:21px"></i><i style="height:16px"></i><i style="height:32px"></i><i style="height:40px"></i><i style="height:22px"></i><i style="height:12px"></i></span></div>
+          <div class="spoken-note"><strong>Jeanne lit le vocal</strong><span>« Je passe dimanche. »</span></div>
         </div></div>
         <h3>Lire un message vocal</h3>
         <p>La tablette vibre à l’arrivée d’un message. Si Jeanne n’entend plus, elle peut lire les mots d’Alice à son rythme.</p>
       </div>
       <div data-example="speech" hidden>
         <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
-          <div class="question-note">Alice demande des nouvelles.</div>
+          <div class="question-note">Alice écrit « Comment vas-tu ? »</div>
           <div class="reply-slips"><span>Je pense à toi</span><b>Je vais bien <svg aria-hidden="true"><use href="#i-check"/></svg><svg class="gesture-finger" aria-hidden="true"><use href="#i-hand"/></svg></b></div>
-          <div class="confirm-note"><svg aria-hidden="true"><use href="#i-send"/></svg> Envoyer à Alice ?</div>
+          <div class="confirm-note"><svg aria-hidden="true"><use href="#i-send"/></svg> Envoyer « Je vais bien » à Alice ?</div>
         </div></div>
         <h3>Répondre en touchant une phrase</h3>
         <p>Quand parler est difficile, Jeanne peut choisir une réponse écrite. Elle confirme les mots qu’elle souhaite envoyer.</p>
       </div>
       <div data-example="sight" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
-          <div class="station-face"><svg aria-hidden="true"><use href="#i-music"/></svg><b>Option Musique</b><div class="station-dial"><i></i></div></div>
-          <div class="station-voice"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Option Musique »</div>
+        <div class="adapt-device"><div class="gesture-stage">
+          <div class="letter-note"><strong>Message d’Alice</strong><span>Les fleurs du jardin sont enfin sorties ! Je t’embrasse.</span></div>
+          <button type="button" class="listen-example"><svg aria-hidden="true"><use href="#i-sound"/></svg><span>Écouter l’assistante</span></button>
+          <audio id="sight-voice" preload="none" src="assets/voice/photo-flow.mp3"></audio>
         </div></div>
-        <h3>Reconnaître sa station à l’oreille</h3>
-        <p>Quand Jeanne choisit une radio, la tablette annonce le nom de la station avant que la musique commence.</p>
+        <h3>Écouter les mots d’un proche</h3>
+        <p>Alice envoie une photo avec un petit mot. Si Jeanne a du mal à le lire, l’assistante lui dit qui a écrit et lui lit le message à voix haute.</p>
       </div>
       <div data-example="hands" hidden>
         <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
           <div class="question-note">Répondre à Alice ?</div>
           <div class="tap-targets"><span><svg aria-hidden="true"><use href="#i-close"/></svg> Non</span><b><svg aria-hidden="true"><use href="#i-check"/></svg> Oui<svg class="gesture-finger" aria-hidden="true"><use href="#i-hand"/></svg></b></div>
         </div></div>
-        <h3>Toucher sans viser précisément</h3>
-        <p>Deux grandes zones espacées facilitent le choix. Le bouton accepte un doigt qui glisse légèrement.</p>
+        <h3>Un doigt qui glisse, un « oui » compris</h3>
+        <p>Jeanne veut répondre à Alice. Son doigt glisse un peu sur « Oui ». La tablette retient son choix.</p>
       </div>
       <div data-example="memory" hidden>
         <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
+          <div class="question-note">Jeanne a lu le message d’Alice.</div>
           <div class="guidance-line"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Touchez Suivante. »</div>
           <div class="next-step">Suivante <svg aria-hidden="true"><use href="#i-arrow"/></svg></div>
         </div></div>

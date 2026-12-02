@@ -6,7 +6,7 @@
   <meta name="description" content="Découvrez Near, un projet suisse de tablette pour les aînés. Messages, photos et appels s’adaptent à la façon dont votre proche entend, voit, parle et utilise l’écran.">
   <meta name="theme-color" content="#1e6b4f"><title>Near — Rester proche, au quotidien</title>
   <link rel="icon" href="assets/favicon.png"><link rel="preload" href="assets/fraunces.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/lexend.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261202-coherence"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=1"><script src="app.js?v=20261202-exemples" type="module"></script><script src="motion.js" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261202-coherence"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=2"><script src="app.js?v=20261202-capacites" type="module"></script><script src="motion.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -103,46 +103,22 @@
 </div></section>
 
 
-<section class="ai-section section" id="intelligence" aria-labelledby="adapt-title">
-  <div class="wrap ai-grid">
-    <div class="ai-copy">
-      <h2 id="adapt-title">Comment la tablette<br><em>s’adapte à votre proche.</em></h2>
-      <p>À l’installation, cinq questions permettent d’ajuster la tablette. La famille peut revoir ses réglages depuis son téléphone.</p>
-      <div class="adapt-options" role="group" aria-label="Choisir une adaptation à explorer">
-        <button type="button" data-phrase="hearing" aria-controls="adapt-example" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sound"/></svg> Audition</button>
-        <button type="button" data-phrase="speech" aria-controls="adapt-example" aria-pressed="false"><svg aria-hidden="true"><use href="#i-chat"/></svg> Parole</button>
-        <button type="button" data-phrase="sight" aria-controls="adapt-example" aria-pressed="false"><svg aria-hidden="true"><use href="#i-eye"/></svg> Vue</button>
-        <button type="button" data-phrase="hands" aria-controls="adapt-example" aria-pressed="false"><svg aria-hidden="true"><use href="#i-hand"/></svg> Gestes</button>
-        <button type="button" data-phrase="memory" aria-controls="adapt-example" aria-pressed="false"><svg aria-hidden="true"><use href="#i-reset"/></svg> Mémoire</button>
+<section class="ability-section" id="intelligence" aria-labelledby="adapt-title">
+  <div class="wrap">
+    <header class="ability-intro">
+      <div>
+        <h2 id="adapt-title">Une tablette adaptée<br><em>à ses capacités.</em></h2>
+        <p>La famille répond à cinq questions pour ajuster la tablette, puis peut modifier ces réglages depuis son téléphone.</p>
       </div>
-    </div>
-    <div class="adapt-example" id="adapt-example" aria-live="polite" aria-atomic="true">
-      <div data-example="hearing">
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-sender"><svg aria-hidden="true"><use href="#i-mic"/></svg> Message vocal d’Alice</div><div class="sample-paper">Je passe dimanche.<br>On goûte ensemble ?</div></div></div>
-        <h3>Lire un message vocal</h3>
-        <p>La tablette vibre à l’arrivée d’un message. Si Jeanne n’entend plus, elle peut lire les mots d’Alice à son rythme.</p>
-      </div>
-      <div data-example="speech" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-sender"><svg aria-hidden="true"><use href="#i-chat"/></svg> Répondre à Alice</div><div class="sample-choices"><b>Je vais bien</b><b>Je pense à toi</b></div></div></div>
-        <h3>Répondre en touchant une phrase</h3>
-        <p>Quand parler est difficile, Jeanne peut choisir une réponse écrite. Elle confirme les mots qu’elle souhaite envoyer.</p>
-      </div>
-      <div data-example="sight" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-clock">14 h 30</div><div class="sample-spoken"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Il est quatorze heures trente. »</div></div></div>
-        <h3>Entendre ce qui est affiché</h3>
-        <p>Si Jeanne distingue mal les chiffres, toucher l’heure permet de l’entendre. Son profil peut aussi renforcer le contraste.</p>
-      </div>
-      <div data-example="hands" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-question">Répondre à Alice ?</div><div class="sample-choices"><b><svg aria-hidden="true"><use href="#i-close"/></svg> Non</b><b><svg aria-hidden="true"><use href="#i-check"/></svg> Oui</b></div></div></div>
-        <h3>Toucher sans viser précisément</h3>
-        <p>Deux grandes zones espacées facilitent le choix. Le bouton accepte un doigt qui glisse légèrement.</p>
-      </div>
-      <div data-example="memory" hidden>
-        <div class="adapt-device" aria-hidden="true"><div class="adapt-screen"><div class="sample-prompt"><svg aria-hidden="true"><use href="#i-sound"/></svg> « Touchez Suivante pour continuer. »</div><div class="sample-next">Suivante <svg aria-hidden="true"><use href="#i-arrow"/></svg></div></div></div>
-        <h3>Retrouver la consigne à chaque étape</h3>
-        <p>Si Jeanne oublie la suite, l’assistante répète le geste à faire. Les mêmes mots l’aident à retrouver son repère.</p>
-      </div>
-    </div>
+      <div class="ability-portrait" aria-hidden="true"></div>
+    </header>
+    <dl class="ability-list">
+      <div><dt><svg aria-hidden="true"><use href="#i-sound"/></svg>Audition</dt><dd>Quand un vocal arrive, la tablette peut vibrer et afficher les mots du proche.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-chat"/></svg>Parole</dt><dd>Si parler est difficile, la personne choisit une phrase comme « Je pense à toi » et confirme son envoi.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-eye"/></svg>Vue</dt><dd>Un contraste renforcé facilite la lecture. Toucher l’heure permet aussi de l’entendre.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-hand"/></svg>Gestes</dt><dd>Les grands boutons espacés acceptent un doigt qui glisse légèrement.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#i-reset"/></svg>Mémoire</dt><dd>À chaque étape, l’assistante peut redire le geste à faire, par exemple « Touchez Suivante ».</dd></div>
+    </dl>
   </div>
 </section>
 

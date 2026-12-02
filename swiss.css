@@ -1,5 +1,5 @@
 /* Bloc « Projet suisse · nLPD » */
-.swiss-section{padding-top:0}
+.swiss-section{padding-top:clamp(36px, 6vw, 84px)}
 .swiss-card{position:relative;overflow:hidden;display:grid;grid-template-columns:230px 1fr;gap:34px 60px;align-items:center;background:var(--green);color:var(--paper);border-radius:34px;padding:64px 70px 58px;box-shadow:0 30px 60px -30px #1e493666}
 .swiss-card:before{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;background:#fff;opacity:.045;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);pointer-events:none}
 

@@ -3,15 +3,6 @@ import { setupDemoNavigation } from './demo-navigation.js?v=20261113-music3';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
-const profileButtons = $$('[data-phrase]');
-const profileExamples = $$('[data-example]');
-profileButtons.forEach(button => button.addEventListener('click', () => {
-  profileButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-  profileExamples.forEach(example => {
-    example.hidden = example.dataset.example !== button.dataset.phrase;
-  });
-}));
-
 setupDemoNavigation();
 
 $('.menu-toggle').addEventListener('click', () => {

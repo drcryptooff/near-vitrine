@@ -105,5 +105,9 @@
   .demo-player[data-voicing=senior] .na-mic-ring:nth-child(2){opacity:.3;transform:scale(1.35)}
   .demo-player[data-voicing=senior] .na-mic-ring:nth-child(3){opacity:.7;transform:scale(1.15)}}
 
+/* Above Alice's words on a photo, her small portrait and first name in place of « Message d’Alice » (Near 1.1.67). */
+.na-received .na-from{display:flex;align-items:center;gap:max(6px,1.6cqw)}
+.na-received .na-from .na-face{width:5.6cqh;height:5.6cqh;border:2px solid var(--na-green)}
+
 /* « Bientôt » under the everyday features: what is planned, said once, plainly. */
 .quotidien-note{margin:30px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}

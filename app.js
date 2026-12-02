@@ -1,12 +1,15 @@
-import { pauseDemo } from './demo-ui.js?v=20261113-music3';
+import { pauseDemo } from './demo-ui.js?v=20261202-coherence';
 import { setupDemoNavigation } from './demo-navigation.js?v=20261113-music3';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
+// What the resident profile changes on the tablet (profileChanges in packages/core/src/residentProfile.ts, November 2026).
 const phrases = {
-  reply: ['Vous voulez répondre à Alice.', 'Near sait de quel message il s’agit et lance l’enregistrement de votre réponse.', 'L’envoi attend votre accord.'],
-  redo: ['Vous voulez recommencer.', 'L’ancien enregistrement est mis de côté, vous en dites un nouveau.', 'Changer d’avis n’envoie rien.'],
-  photo: ['Vous cherchez une photo précise.', 'Near retrouve les photos d’Alice de la semaine passée, grâce au prénom et à la date.', 'Aucune analyse du contenu des images.']
+  hearing: ['Lire à son rythme.', 'Les messages vocaux des proches s’affichent en texte. Jeanne tourne les pages des longs messages quand elle a fini de lire. Sur l’accueil, Livres remplace Musique.', 'Pour un message, un rappel ou un appel, la tablette vibre et l’écran s’éclaire par pulsations.'],
+  speech: ['Des messages tout prêts.', 'Au lieu d’enregistrer, votre proche touche un message écrit : « Je pense à toi », « Je vais bien », « Viens me voir »… Pour répondre, la tablette propose des phrases adaptées au dernier message reçu.', 'Le message part tel qu’il est écrit, après son accord.'],
+  sight: ['Des repères à entendre.', 'Un écran « lisible avant tout » : noir sur blanc, bords épais. La tablette annonce le nom de la radio ou le titre du livre avant de commencer.', 'Un toucher sur l’heure permet aussi de l’entendre.'],
+  hands: ['Le bon bouton, sans viser.', 'Quand l’assistante pose une question, les grands boutons sont espacés. Si la parole lui convient, votre proche peut aussi donner sa réponse à voix haute.', 'Les boutons tolèrent un doigt qui glisse avant de se lever.'],
+  memory: ['La consigne, à chaque fois.', '« Touchez Suivante pour continuer. » est redit à chaque étape, et le livre en cours est nommé avant de reprendre. La famille peut activer le décroché automatique pour ses appels.', 'La personne entend de nouveau ce qu’elle peut faire à l’étape en cours.']
 };
 $$('[data-phrase]').forEach(button => button.addEventListener('click', () => {
   $$('[data-phrase]').forEach(b => { const active = b === button; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
@@ -25,8 +28,8 @@ $('#nav-links').addEventListener('click', (event) => { if(event.target.closest('
 document.addEventListener('keydown', event => { if (event.key === 'Escape') { $('#nav-links').classList.remove('open'); $('.menu-toggle').setAttribute('aria-expanded', 'false'); $('.menu-toggle').setAttribute('aria-label', 'Ouvrir le menu'); } });
 
 const dialogContent = {
-  privacy: '<h2>Votre visite, simplement.</h2><p>Aucun traceur publicitaire, aucune mesure d’audience, aucun formulaire. Polices, images et voix sont fournies avec le site.</p><p>La démo est fictive : elle n’utilise pas votre micro, n’appelle aucun service d’IA et n’envoie aucun message.</p><p>Le bouton de contact ouvre votre messagerie ; votre e-mail n’est adressé qu’à Marvin (Marvinnussberger@gmail.com).</p>',
-  legal: '<h2>Near, un projet en développement.</h2><p>Ce site présente le projet Near ; aucune offre commerciale n’y est proposée. Le tarif indiqué est envisagé : il sera confirmé lors des essais, comme le matériel et la disponibilité.</p><p>Jeanne et Alice sont fictives. La photo est générée par IA et le jardin est une illustration : ce ne sont pas des témoignages.</p><p>Contact : Marvin — Marvinnussberger@gmail.com.</p>'
+  privacy: '<h2>Vos données sur ce site</h2><p>Aucun traceur publicitaire, aucune mesure d’audience, aucun formulaire. Polices, images et voix sont fournies avec le site.</p><p>La démo est fictive : elle n’utilise pas votre micro, n’appelle aucun service d’IA et n’envoie aucun message.</p><p>Le bouton de contact ouvre votre messagerie avec l’adresse de Marvin. Vous choisissez ensuite de lui envoyer votre message. Vous pouvez aussi lui écrire pour demander la suppression de vos données.</p>',
+  legal: '<h2>Near, un projet en développement.</h2><p>Ce site présente Near et sa démonstration. Le projet prépare ses essais. Le tarif et les conditions de mise à disposition de la tablette restent à confirmer.</p><p>Jeanne et Alice sont des personnages fictifs. Les images et les voix illustrent un exemple de conversation familiale.</p><p>Contact : Marvin — Marvinnussberger@gmail.com.</p>'
 };
 $$('[data-dialog]').forEach(button => button.addEventListener('click', () => { pauseDemo(); $('#dialog-content').innerHTML = dialogContent[button.dataset.dialog]; $('#info-dialog').showModal(); }));
 $('.dialog-close').addEventListener('click', () => $('#info-dialog').close());

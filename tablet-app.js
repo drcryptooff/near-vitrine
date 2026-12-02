@@ -54,9 +54,10 @@ export function assistantScreen({ view, words = '', choices, withPerson = false,
   let main;
   // A photo opens full screen on black (PhotoViewer): Alice's words float at the top, only « Suivante » at the bottom.
   // The assistant's introduction is heard, not written; the microphone stays above the answer so her voice shows.
+  // No « Message d'Alice » title above her words any more (Near 1.1.67, 16 November 2026): her portrait is enough.
   if (view === 'photo') return `<div class="na na-photo">
     <img class="na-photo-image" src="assets/garden.svg" alt="La photo du jardin envoyée par Alice">
-    <div class="na-received"><strong>Message d’Alice</strong><p class="caption">Les fleurs du jardin sont enfin sorties ! Je t’embrasse.</p></div>
+    <div class="na-received"><strong class="na-from">${face('na-face-small')}Alice</strong><p class="caption">Les fleurs du jardin sont enfin sorties ! Je t’embrasse.</p></div>
     <div class="na-photo-bottom">${cueBlock('sound', !!choices)}${choices ? choicesBar(choices) : ''}</div>
   </div>`;
   if (recordingNow) main = `<div class="na-card">${person()}<p class="assistant-words na-listening-words">Je vous écoute.</p>${recording('recording')}</div>`;

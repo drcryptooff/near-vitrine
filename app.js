@@ -3,18 +3,13 @@ import { setupDemoNavigation } from './demo-navigation.js?v=20261113-music3';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
-// What the resident profile changes on the tablet (profileChanges in packages/core/src/residentProfile.ts, November 2026).
-const phrases = {
-  hearing: ['Lire à son rythme.', 'Les messages vocaux des proches s’affichent en texte. Jeanne tourne les pages des longs messages quand elle a fini de lire. Sur l’accueil, Livres remplace Musique.', 'Pour un message, un rappel ou un appel, la tablette vibre et l’écran s’éclaire par pulsations.'],
-  speech: ['Des messages tout prêts.', 'Au lieu d’enregistrer, votre proche touche un message écrit : « Je pense à toi », « Je vais bien », « Viens me voir »… Pour répondre, la tablette propose des phrases adaptées au dernier message reçu.', 'Le message part tel qu’il est écrit, après son accord.'],
-  sight: ['Des repères à entendre.', 'Un écran « lisible avant tout » : noir sur blanc, bords épais. La tablette annonce le nom de la radio ou le titre du livre avant de commencer.', 'Un toucher sur l’heure permet aussi de l’entendre.'],
-  hands: ['Le bon bouton, sans viser.', 'Quand l’assistante pose une question, les grands boutons sont espacés. Si la parole lui convient, votre proche peut aussi donner sa réponse à voix haute.', 'Les boutons tolèrent un doigt qui glisse avant de se lever.'],
-  memory: ['La consigne, à chaque fois.', '« Touchez Suivante pour continuer. » est redit à chaque étape, et le livre en cours est nommé avant de reprendre. La famille peut activer le décroché automatique pour ses appels.', 'La personne entend de nouveau ce qu’elle peut faire à l’étape en cours.']
-};
-$$('[data-phrase]').forEach(button => button.addEventListener('click', () => {
-  $$('[data-phrase]').forEach(b => { const active = b === button; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
-  const [title, description, boundary] = phrases[button.dataset.phrase];
-  $('#ai-title').textContent = title; $('#ai-description').textContent = description; $('#ai-boundary').textContent = boundary;
+const profileButtons = $$('[data-phrase]');
+const profileExamples = $$('[data-example]');
+profileButtons.forEach(button => button.addEventListener('click', () => {
+  profileButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+  profileExamples.forEach(example => {
+    example.hidden = example.dataset.example !== button.dataset.phrase;
+  });
 }));
 
 setupDemoNavigation();

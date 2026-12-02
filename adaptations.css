@@ -1,0 +1,73 @@
+/* Live examples in the accessibility section */
+#intelligence .ai-grid { gap: clamp(32px, 6vw, 90px); }
+.adapt-options { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; max-width: 430px; }
+.adapt-options button { min-height: 46px; display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border-radius: 24px; border: 1px solid #b7ab96; background: #fbf9f3; font-size: 15px; }
+.adapt-options svg { width: 19px; height: 19px; }
+.adapt-options button[aria-pressed="true"] { color: white; background: #245d48; border-color: #245d48; }
+.adapt-options button:hover { box-shadow: 0 0 0 2px #66897355; }
+.adapt-example { min-width: 0; width: 100%; max-width: 540px; margin-inline: auto; }
+.adapt-example h3 { margin: 20px 0 6px; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.12; }
+.adapt-example p { font-size: 16px; line-height: 1.55; max-width: 50ch; }
+.adapt-device { padding: clamp(10px, 1.2vw, 16px); border-radius: 27px; background: #303d39; box-shadow: inset 0 0 0 2px #5d6861, 0 10px 18px #5a483a24; }
+.adapt-screen { min-height: clamp(175px, 17vw, 224px); padding: clamp(16px, 2vw, 28px); display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 14px; border-radius: 15px; background: #eaf0e7; color: #18382e; font-family: var(--sans); font-size: clamp(17px, 1.8vw, 24px); line-height: 1.3; }
+.sample-sender,.sample-spoken,.sample-prompt,.sample-next { display: flex; align-items: center; gap: 10px; }
+.sample-sender,.sample-spoken { font-size: 16px; }
+.sample-paper,.sample-prompt { background: white; padding: 16px; border-radius: 10px; font-weight: 600; }
+.sample-choices { display: flex; gap: 12px; }
+.sample-choices b,.sample-next { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 16px 8px; background: #185b46; color: white; border-radius: 10px; text-align: center; }
+.sample-choices b:first-child { background: #ffe24a; color: #262718; }
+.sample-clock { font-size: clamp(44px, 6vw, 74px); font-weight: bold; line-height: 1.1; }
+[data-example="sight"] .adapt-screen { color: #111; background: white; border: 4px solid #111; align-items: center; }
+.sample-next { flex: none; align-self: flex-end; padding: 9px 16px; }
+.sample-question { font-weight: bold; }
+
+/* Small still lifes for the four everyday activities */
+.daily-gallery h2 { max-width: 16em; margin-bottom: 32px; }
+.daily-scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); }
+.daily-scenes h3 { margin: 18px 0 7px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.14; }
+.daily-scenes p,.agenda-note { font-size: 16px; line-height: 1.55; }
+.scene-art { height: clamp(140px, 15vw, 196px); position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 15px; }
+.daily-radio .scene-art { background: #e6b88f; }
+.daily-books .scene-art { background: #ccdbd2; }
+.daily-weather .scene-art { background: #cbdee5; }
+.daily-reminder .scene-art { background: #eee0b7; }
+.radio-set { width: 110px; height: 64px; position: relative; border: 4px solid #563928; border-radius: 10px; background: #a55d38; transform: rotate(-6deg); box-shadow: 5px 7px #72452c22; }
+.radio-set::before { content: ""; position: absolute; width: 65px; height: 3px; background: #563928; top: -4px; left: 8px; transform: rotate(-25deg); transform-origin: left; }
+.radio-set i { position: absolute; inset: 9px 40px 9px 8px; border-radius: 4px; background: repeating-linear-gradient(90deg,#563928 0 3px,#d9a97e 3px 5px); }
+.radio-set b { position: absolute; right: 10px; top: 12px; width: 22px; height: 22px; border: 3px solid #563928; background: #f2ddaf; border-radius: 50%; }
+.open-book { display: flex; transform: rotate(-9deg); filter: drop-shadow(4px 6px 0 #43665033); }
+.open-book i { width: 53px; height: 71px; border: solid #4b7061; border-width: 1px 1px 5px 3px; background: repeating-linear-gradient(#a7a79a 0 2px,transparent 2px 8px) center / 66% 42% no-repeat,#fff9e7; border-radius: 1px 10px 1px 3px; transform: skewY(7deg); }
+.open-book i + i { transform: skewY(-7deg); border-radius: 10px 1px 3px 1px; border-width: 1px 3px 5px 1px; }
+.weather-paper { width: 101px; height: 71px; background: #fffaf0; padding: 12px; border-radius: 3px; transform: rotate(-8deg); box-shadow: 4px 6px #49647133; }
+.weather-paper i,.weather-paper b { display:block; }
+.weather-paper i { width: 65%; height: 6px; background: #425c64; margin-bottom: 8px; }
+.weather-paper b { height: 29px; background: repeating-linear-gradient(#91a9ae 0 3px,transparent 3px 8px); }
+.weather-sun { position: absolute; top: calc(50% - 46px); left: calc(50% + 28px); width: 34px; height: 34px; border-radius: 50%; background: #eeb843; box-shadow: 0 0 0 5px #f8d778; }
+.reminder-slip { position: relative; width: 81px; padding: 13px 10px 10px; border-radius: 3px; background: #fff9df; color: #504533; border-top: 13px solid #ba684b; transform: rotate(7deg); box-shadow: 4px 6px #8a764f33; }
+.reminder-slip b { display: block; text-align: center; font: 600 28px/1.3 var(--serif); }
+.reminder-slip i { display: block; width: 42px; margin: 5px auto; border-bottom: 3px solid #d3be92; }
+.agenda-note { max-width: 76ch; margin-top: 26px; color: #516257; }
+
+/* One closing section for questions and pilot participation */
+.help-section { padding: clamp(44px, 6vw, 84px) 0; background: #e9eee6; }
+.help-layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 8vw, 100px); align-items: center; }
+.help-layout h2 { font-size: clamp(32px, 4vw, 53px); line-height: 1.12; }
+.help-layout .faq-list { margin-top: 25px; }
+.help-layout .faq-list summary,.help-layout .faq-list p,.trial-invite p { font-size: 16px; }
+.trial-photo { width: 100%; height: auto; display: block; border-radius: 12px; margin-bottom: 18px; }
+.trial-invite h2 { font-size: clamp(28px, 2.8vw, 40px); }
+.trial-invite p { margin: 10px 0 16px; line-height: 1.55; }
+@media (max-width: 880px) {
+  .daily-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+}
+@media (max-width: 700px) {
+  #intelligence .ai-grid,.help-layout { grid-template-columns: 1fr; gap: 30px; }
+  .adapt-options { margin-top: 16px; }
+  .help-layout .trial-invite { max-width: 460px; }
+}
+@media (max-width: 480px) {
+  .daily-gallery .scene-art { height: 115px; }
+  .daily-scenes { column-gap: 16px; }
+  .daily-scenes h3 { font-size: 23px; }
+  .adapt-options button { padding: 8px 12px; }
+}

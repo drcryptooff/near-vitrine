@@ -6,7 +6,7 @@
   <meta name="description" content="Découvrez Near, un projet suisse de tablette pour les aînés. Messages, photos et appels s’adaptent à la façon dont votre proche entend, voit, parle et utilise l’écran.">
   <meta name="theme-color" content="#1e6b4f"><title>Near — Rester proche, au quotidien</title>
   <link rel="icon" href="assets/favicon.png"><link rel="preload" href="assets/fraunces.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/lexend.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261212-tablette"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=6"><script src="app.js?v=20261212-soleil" type="module"></script><script src="motion.js" type="module"></script>
+  <link rel="stylesheet" href="styles.css?v=20261202-photo-integree"><link rel="stylesheet" href="demo.css?v=20261110-photo"><link rel="stylesheet" href="jeanne.css"><link rel="stylesheet" href="devices.css?v=20261111-jeanne"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="alice.css?v=20261110-photo"><link rel="stylesheet" href="swiss.css?v=20261202-espace"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="finish.css?v=20261024-finale-2"><link rel="stylesheet" href="profiles.css?v=20261024-jeanne-profile-1"><link rel="stylesheet" href="tablet-app.css?v=20261212-tablette"><link rel="stylesheet" href="film.css?v=20261113-music3"><link rel="stylesheet" href="adaptations.css?v=6"><script src="app.js?v=20261212-soleil" type="module"></script><link rel="stylesheet" href="animations-accueil.css?v=20261212-animations"><script src="motion.js?v=20261212-animations" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -43,7 +43,7 @@
 <section class="hero wrap">
   <div class="hero-copy">
     <h1>Rester proche,<br><em>au quotidien.</em></h1>
-    <p class="hero-description">Une tablette pour votre proche, une application sur votre téléphone. Vous envoyez une photo. Votre proche peut écouter votre message, le lire et vous répondre.</p>
+    <p class="hero-description">Envoyez une photo depuis votre téléphone. Votre proche vous répond à la voix, sur sa tablette.</p>
     <div class="hero-actions"><a class="button" href="#demo">Voir la démo <svg><use href="#i-play"/></svg></a><a class="text-link" href="#intelligence">Comment la tablette s’adapte <span>↗</span></a></div>
   </div>
   <div class="hero-scene" aria-label="Aperçu interactif de la mini-tablette Near">
@@ -53,7 +53,7 @@
 </section>
 
 
-<section class="demo-section section" id="demo"><div class="wrap"><div class="section-heading"><h2>Une photo d’Alice.<br><em>Une réponse de Jeanne.</em></h2><p>En une minute, suivez la photo d’Alice jusqu’à la réponse vocale de Jeanne. La scène se regarde aussi sans le son.</p></div>
+<section class="demo-section section" id="demo"><div class="wrap"><div class="section-heading"><h2>Une photo d’Alice.<br><em>Une réponse de Jeanne.</em></h2><p>Une minute, avec ou sans le son.</p></div>
   <div id="demo-player" class="demo-player" data-state="idle">
   <div class="demo-player-controls"><button id="demo-play" class="button" aria-pressed="false">Voir et écouter la démo</button><button class="sound-toggle" aria-pressed="true" aria-label="Couper le son"></button><button class="reset-button" aria-label="Revenir au début"><svg><use href="#i-reset"/></svg><span>Recommencer</span></button></div>
   <p id="demo-playback-status" class="playback-status" role="status"></p>
@@ -93,12 +93,12 @@
 
 <section class="section wrap swiss-section" id="suisse" aria-labelledby="swiss-title"><div class="swiss-card">
   <div class="swiss-seal" aria-hidden="true"><svg class="seal-ring" viewBox="0 0 200 200"><defs><path id="seal-path" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs><circle cx="100" cy="100" r="62"/><text textLength="498" lengthAdjust="spacing"><textPath href="#seal-path" textLength="498" lengthAdjust="spacing">PROTECTION DES DONNÉES · PROJET SUISSE · </textPath></text></svg><svg class="seal-lock" viewBox="0 0 120 140"><defs><clipPath id="lock-clip"><rect x="18" y="62" width="84" height="70" rx="18"/></clipPath></defs><circle class="lock-pulse" cx="60" cy="97" r="46"/><circle class="lock-pulse lock-pulse-late" cx="60" cy="97" r="46"/><path class="lock-shackle" d="M36 68V46a24 24 0 0 1 48 0v22"/><g class="lock-body"><rect x="18" y="62" width="84" height="70" rx="18"/><path class="lock-cross" d="M54 80h12v11h11v12H66v11H54v-11H43V91h11Z"/><g clip-path="url(#lock-clip)"><path class="lock-shine" d="M10 50h16l-30 100h-16Z"/></g></g></svg></div>
-  <div class="swiss-copy"><h2 id="swiss-title">Qui peut lire<br><em>vos messages ?</em></h2><p>Jeanne choisit un proche ou le groupe familial et confirme son envoi.</p></div>
+  <div class="swiss-copy"><h2 id="swiss-title">Qui peut lire<br><em>vos messages ?</em></h2></div>
   <ul class="swiss-points">
-    <li><svg aria-hidden="true"><use href="#i-lock"/></svg><h3>Accès aux échanges</h3><p>Les photos et les enregistrements s’ouvrent par des liens temporaires.</p></li>
-    <li><svg aria-hidden="true"><use href="#i-heart"/></svg><h3>Ni publicité, ni revente.</h3><p>Le projet prévoit un abonnement avec location de la tablette.</p></li>
-    <li><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Traitement de la voix</h3><p>Des services en ligne transcrivent les messages vocaux et peuvent suggérer une réponse.</p></li>
-    <li class="swiss-roadmap"><span class="swiss-mini-flag" aria-hidden="true"></span><h3>Hébergement en Suisse</h3><p>L’hébergement chez des prestataires suisses est prévu.</p></li>
+    <li><svg aria-hidden="true"><use href="#i-lock"/></svg><h3>Accès aux échanges</h3><p>Les photos et les vocaux s’ouvrent via des liens temporaires.</p></li>
+    <li><svg aria-hidden="true"><use href="#i-heart"/></svg><h3>Ni publicité, ni revente</h3></li>
+    <li><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Traitement de la voix</h3><p>Des services en ligne transcrivent les vocaux et proposent des réponses.</p></li>
+    <li class="swiss-roadmap"><span class="swiss-mini-flag" aria-hidden="true"></span><h3>Hébergement en Suisse</h3><p>L’hébergement suisse est prévu.</p></li>
   </ul>
 </div></section>
 
@@ -106,21 +106,21 @@
 <section class="project-progress wrap" id="projet" aria-labelledby="progress-title">
   <div class="progress-intro">
     <h2 id="progress-title">Où en est <em>Near ?</em></h2>
-    <p>Le prototype permet déjà d’échanger en famille. L’équipe prépare maintenant les premiers essais en situation réelle.</p>
+
   </div>
   <ol class="project-path">
     <li>
       <span class="path-mark"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
-      <div><h3>Le prototype fonctionne</h3><p>Depuis son téléphone, un proche peut envoyer une photo. Sur la tablette, la personne peut l’ouvrir, écouter le message et répondre.</p></div>
+      <div><h3>Le prototype fonctionne</h3><p>On peut déjà partager des photos et répondre depuis la tablette.</p></div>
     </li>
     <li aria-current="step">
       <span class="path-mark"><svg aria-hidden="true"><use href="#i-people"/></svg></span>
-      <div><h3>Les essais se préparent</h3><p>À domicile et en EMS, l’équipe veut observer des gestes simples. La personne reconnaît-elle qui a écrit ? Trouve-t-elle comment répondre ?</p>
+      <div><h3>Les essais se préparent</h3><p>Les premiers essais se préparent à domicile et en EMS.</p>
       <a href="mailto:Marvinnussberger@gmail.com?subject=Participer%20aux%20essais%20Near">Participer aux essais <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
       <span class="path-mark"><svg aria-hidden="true"><use href="#i-hand"/></svg></span>
-      <div><h3>Après les premiers retours</h3><p>Les familles et les équipes sur place aideront à repérer les consignes à simplifier et les gestes qui demandent encore de l’aide.</p></div>
+      <div><h3>Après les premiers retours</h3><p>Les retours des familles et des équipes aideront à simplifier les gestes.</p></div>
     </li>
   </ol>
 </section>
@@ -130,7 +130,7 @@
     <header class="ability-intro">
       <div>
         <h2 id="adapt-title">Une même conversation.<br><em>À sa façon.</em></h2>
-        <p>Explorez ce qui change pour votre proche. Ces cinq réglages se combinent et se modifient depuis l’application famille.</p>
+        <p>Réglez la tablette selon les besoins de votre proche, depuis l’application famille.</p>
       </div>
 
     </header>
@@ -148,7 +148,7 @@
           <div class="spoken-note"><strong>Jeanne lit le vocal</strong><span>« Je passe dimanche. »</span></div>
         </div></div>
         <h3>Lire un message vocal</h3>
-        <p>La tablette vibre à l’arrivée d’un message. Si Jeanne n’entend plus, elle peut lire les mots d’Alice à son rythme.</p>
+        <p>La tablette vibre à la réception. Jeanne lit le vocal à son rythme.</p>
       </div>
       <div data-example="speech" hidden>
         <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
@@ -157,7 +157,7 @@
           <div class="confirm-note"><svg aria-hidden="true"><use href="#i-send"/></svg> Envoyer « Je vais bien » à Alice ?</div>
         </div></div>
         <h3>Répondre en touchant une phrase</h3>
-        <p>Quand parler est difficile, Jeanne peut choisir une réponse écrite. Elle confirme les mots qu’elle souhaite envoyer.</p>
+        <p>Jeanne choisit une réponse écrite, puis confirme l’envoi.</p>
       </div>
       <div data-example="sight" hidden>
         <div class="adapt-device"><div class="gesture-stage">
@@ -166,15 +166,15 @@
           <audio id="sight-voice" preload="none" src="assets/voice/photo-flow.mp3"></audio>
         </div></div>
         <h3>Écouter les mots d’un proche</h3>
-        <p>Alice envoie une photo avec un petit mot. Si Jeanne a du mal à le lire, l’assistante lui dit qui a écrit et lui lit le message à voix haute.</p>
+        <p>L’assistante annonce qui a écrit et lit le message à voix haute.</p>
       </div>
       <div data-example="hands" hidden>
         <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
           <div class="question-note">Répondre à Alice ?</div>
           <div class="tap-targets"><span><svg aria-hidden="true"><use href="#i-close"/></svg> Non</span><b><svg aria-hidden="true"><use href="#i-check"/></svg> Oui<svg class="gesture-finger" aria-hidden="true"><use href="#i-hand"/></svg></b></div>
         </div></div>
-        <h3>Un doigt qui glisse, un « oui » compris</h3>
-        <p>Jeanne veut répondre à Alice. Son doigt glisse un peu sur « Oui ». La tablette retient son choix.</p>
+        <h3>Des choix faciles à toucher</h3>
+        <p>Si le doigt de Jeanne glisse un peu, la tablette retient son choix.</p>
       </div>
       <div data-example="memory" hidden>
         <div class="adapt-device" aria-hidden="true"><div class="gesture-stage">
@@ -183,7 +183,7 @@
           <div class="next-step">Suivante <svg aria-hidden="true"><use href="#i-arrow"/></svg></div>
         </div></div>
         <h3>Retrouver la consigne à chaque étape</h3>
-        <p>Si Jeanne oublie la suite, l’assistante répète le geste à faire. Les mêmes mots l’aident à retrouver son repère.</p>
+        <p>L’assistante rappelle le prochain geste, avec les mêmes mots.</p>
       </div>
     </div>
   </div>
@@ -194,21 +194,21 @@
   <div class="wrap help-layout">
     <div><h2 id="faq-title">Vos questions</h2>
       <div class="faq-list">
-  <details><summary>Comment relier la tablette à la famille ? <span>+</span></summary><p>Entrez le prénom et le code d’activation sur la tablette. Saisissez ensuite le code affiché dans l’application famille. Vous pouvez personnaliser le profil maintenant ou plus tard.</p></details>
-  <details><summary>Comment lancer un appel ? <span>+</span></summary><p>Votre proche choisit un visage sur sa tablette. Selon son profil, l’appel démarre en audio ou en vidéo. La famille peut aussi appeler depuis son téléphone.</p></details>
-  <details><summary>Que se passe-t-il sans Internet ? <span>+</span></summary><p>Les appels et les échanges avec la famille nécessitent une connexion. En cas de coupure, les réponses restent en attente et les rappels déjà programmés sur la tablette peuvent encore s’afficher.</p></details>
-  <details><summary>Quel tarif est prévu ? <span>+</span></summary><p>Le tarif envisagé est de 29 CHF par mois et par personne équipée, location de la tablette comprise. Les comptes des proches seraient gratuits. Le prix reste à confirmer lors du pilote.</p></details>
+  <details><summary>Comment relier la tablette à la famille ? <span>+</span></summary><p>Sur la tablette, entrez le prénom et le code d’activation. Saisissez ensuite le code de l’application famille.</p></details>
+  <details><summary>Comment lancer un appel ? <span>+</span></summary><p>Votre proche touche un visage pour appeler en audio ou en vidéo selon son profil. La famille appelle depuis son téléphone.</p></details>
+  <details><summary>Que se passe-t-il sans Internet ? <span>+</span></summary><p>Les appels et les messages passent par Internet. En cas de coupure, les réponses attendent le retour du réseau et les rappels déjà prévus peuvent s’afficher.</p></details>
+  <details><summary>Quel tarif est prévu ? <span>+</span></summary><p>Tarif envisagé de 29 CHF par mois et par personne équipée, tablette comprise. Comptes famille gratuits. Prix à confirmer lors du pilote.</p></details>
       </div>
     </div>
     <aside class="trial-invite" id="contact" aria-labelledby="trial-title">
-      <img class="trial-photo" src="assets/mini-tablette-near-logo-1536.jpg" srcset="assets/mini-tablette-near-logo-900.jpg 900w, assets/mini-tablette-near-logo-1536.jpg 1536w" sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1200px) 43vw, 500px" decoding="async" alt="Une femme assise dans son fauteuil utilise la mini-tablette Near posée sur ses genoux." loading="lazy" width="1536" height="1024">
+      <div class="trial-media"><img class="trial-photo" src="assets/mini-tablette-near-logo-1536.jpg" srcset="assets/mini-tablette-near-logo-900.jpg 900w, assets/mini-tablette-near-logo-1536.jpg 1536w" sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1200px) 43vw, 500px" decoding="async" alt="Une femme assise dans son fauteuil utilise la mini-tablette Near posée sur ses genoux." loading="lazy" width="1536" height="1024"></div>
       <h2 id="trial-title">Envie d’essayer <em>Near ?</em></h2>
-      <p>L’équipe Near prépare ses essais à domicile et en établissement médico-social. Écrivez-nous pour participer ou poser une question.</p>
+      <p>Participez aux premiers essais de Near, à domicile ou en EMS.</p>
       <a class="button peach-button" href="mailto:Marvinnussberger@gmail.com?subject=Parlons%20de%20Near">Écrire à l’équipe Near</a>
     </aside>
   </div>
 </section>
 </main>
-<footer class="footer wrap"><div><a class="brand" href="#"><img class="near-logo" src="assets/near-logo.svg" alt="" aria-hidden="true"><span>Near.</span></a><p>Tout simplement, ensemble.</p></div><div class="footer-links"><a href="#demo">Voir la démonstration</a><button data-dialog="privacy">Confidentialité</button><button data-dialog="legal">À propos de ce site</button></div><span class="footer-bottom">© 2026 Near · Projet suisse en développement.</span><a class="back-top" href="#" aria-label="Retour en haut">↑</a></footer>
+<footer class="footer wrap"><div><a class="brand" href="#"><img class="near-logo" src="assets/near-logo.svg" alt="" aria-hidden="true"><span>Near.</span></a><p>Tout simplement, ensemble.</p></div><div class="footer-links"><a href="#demo">Voir la démonstration</a><button data-dialog="privacy">Confidentialité</button><button data-dialog="legal">À propos de ce site</button><button type="button" class="ambient-toggle" aria-pressed="false" hidden>Pause des animations</button></div><span class="footer-bottom">© 2026 Near · Projet suisse en développement.</span><a class="back-top" href="#" aria-label="Retour en haut">↑</a></footer>
 <dialog id="info-dialog"><button class="dialog-close" aria-label="Fermer">×</button><div id="dialog-content"></div><button class="button dialog-done">J’ai compris</button></dialog>
 </body></html>

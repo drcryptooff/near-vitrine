@@ -1,0 +1,235 @@
+#hero-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 33%, #fff4df14 44%, #fffff54d 50%, #fff4df23 56%, transparent 66%);
+  opacity: 0;
+  animation: glass-sweep 4s cubic-bezier(.35,.12,.32,1) .4s infinite;
+}
+@keyframes glass-sweep {
+  0% { transform: translateX(-107%); opacity: 0 }
+  9% { opacity: .85 }
+  23% { opacity: .72 }
+  35%, 100% { transform: translateX(107%); opacity: 0 }
+}
+.ambient-in-view { --ambient-play: running }
+.ambient-paused .ambient-in-view { --ambient-play: paused }
+
+.hero .star-one {
+  animation: star-drift 11s ease-in-out infinite;
+}
+.hero .star-two {
+  animation: star-drift 8s ease-in-out -3s infinite reverse;
+}
+@keyframes star-drift {
+  0%, 100% { rotate: 0deg; scale: .93; opacity: .68 }
+  45% { rotate: 19deg; scale: 1.07; opacity: 1 }
+  70% { rotate: 10deg; scale: .98; opacity: .87 }
+}
+
+#demo-player[data-state="idle"] .connection-line svg {
+  animation: connection-beat 4.6s ease-in-out infinite;
+}
+@keyframes connection-beat {
+  0%, 42%, 100% { scale: 1 }
+  15% { scale: 1.14 }
+  26% { scale: 1.03 }
+  33% { scale: 1.08 }
+}
+#demo-player[data-state="idle"] .connection-line span { position: relative }
+#demo-player[data-state="idle"] .connection-line span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 7px;
+  height: 3px;
+  border-radius: 8px;
+  background: #4f8767;
+  animation: connection-dash 4.6s ease-in-out infinite;
+}
+#demo-player[data-state="idle"] .connection-line span:last-child::after { animation-delay: .7s }
+@keyframes connection-dash {
+  0% { translate: -5px 0; opacity: 0 }
+  10% { opacity: 1 }
+  34% { opacity: .82 }
+  45%, 100% { translate: 21px 0; opacity: 0 }
+}
+#demo-player[data-state="idle"] .demo-start-hint::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: #458667;
+  vertical-align: .13em;
+  animation: start-dot 4.6s ease-out infinite;
+}
+@keyframes start-dot {
+  0%, 80%, 100% { box-shadow: 0 0 0 0 #45866700; opacity: .63 }
+  22% { box-shadow: 0 0 0 5px #45866745; opacity: 1 }
+  41% { box-shadow: 0 0 0 8px #45866700; opacity: .92 }
+}
+
+.swiss-points li > svg, .swiss-points .swiss-mini-flag {
+  animation: swiss-icon 8s ease-in-out infinite;
+}
+.swiss-points li:nth-child(2) > svg { animation-delay: 1.5s }
+.swiss-points li:nth-child(3) > svg { animation-delay: 3s }
+.swiss-points .swiss-mini-flag { animation-delay: 4.5s }
+@keyframes swiss-icon {
+  0%, 35%, 100% { translate: 0 0; scale: 1 }
+  17% { translate: 0 -2px; scale: 1.06 }
+}
+
+.project-path [aria-current="step"] .path-mark::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid #679d81;
+  animation: current-step 5.8s ease-out infinite;
+}
+@keyframes current-step {
+  0% { scale: .98; opacity: 0 }
+  12% { opacity: .63 }
+  43%, 100% { scale: 1.27; opacity: 0 }
+}
+.project-path li[aria-current="step"]:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 55px;
+  right: 0;
+  top: 25px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #3a8660, transparent) 0 0 / 40px 100% no-repeat;
+  animation: path-light 5.8s ease-in-out infinite;
+}
+@keyframes path-light {
+  0%, 100% { opacity: 0; background-position: 0 0 }
+  14% { opacity: 1 }
+  52%, 96% { opacity: 0; background-position: 100% 0 }
+}
+@media (max-width: 680px) {
+  .project-path li[aria-current="step"]:not(:last-child)::after {
+    inset: 48px auto 0 22px;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(transparent, #3a8660, transparent) 0 0 / 100% 24px no-repeat;
+    animation-name: path-light-vertical;
+  }
+}
+@keyframes path-light-vertical {
+  0%, 100% { opacity: 0; background-position: 0 0 }
+  14% { opacity: 1 }
+  52%, 96% { opacity: 0; background-position: 0 100% }
+}
+
+.adapt-options button[aria-pressed="true"] svg {
+  animation: adapt-icon 6.4s ease-in-out infinite;
+}
+@keyframes adapt-icon {
+  0%, 38%, 100% { scale: 1; opacity: .88 }
+  17% { scale: 1.13; opacity: 1 }
+}
+.faq-list details:not([open]) summary span {
+  animation: question-accent 8s ease-in-out infinite;
+}
+.faq-list details:nth-child(2) summary span { animation-delay: 1.5s }
+.faq-list details:nth-child(3) summary span { animation-delay: 3s }
+.faq-list details:nth-child(4) summary span { animation-delay: 4.5s }
+@keyframes question-accent {
+  0%, 33%, 100% { opacity: .74 }
+  15% { opacity: 1 }
+}
+.trial-media {
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.trial-media .trial-photo {
+  border-radius: 0;
+  margin: 0;
+  scale: 1.035;
+  animation: trial-photo-drift 18s ease-in-out infinite alternate;
+}
+@keyframes trial-photo-drift {
+  from { transform: translateX(-.8%) scale(1) }
+  to { transform: translateX(.8%) scale(1.05) }
+}
+.footer .near-logo { animation: footer-smile 8s ease-in-out infinite }
+@keyframes footer-smile {
+  0%, 51%, 100% { rotate: 0deg; translate: 0 0 }
+  21% { rotate: -5deg; translate: 0 -1px }
+}
+.footer-links .ambient-toggle[hidden] { display: none }
+.footer-links .ambient-toggle:focus-visible {
+  outline: 2px solid #275e48;
+  outline-offset: 3px;
+}
+
+#hero-screen::after, .hero .scene-star,
+#demo-player[data-state="idle"] .connection-line svg,
+#demo-player[data-state="idle"] .connection-line span::after,
+#demo-player[data-state="idle"] .demo-start-hint::before,
+.swiss-card :is(.seal-ring, .lock-shine, .lock-pulse),
+.swiss-points li > svg, .swiss-points .swiss-mini-flag,
+.project-path [aria-current="step"] .path-mark::after,
+.project-path li[aria-current="step"]:not(:last-child)::after,
+.adapt-options button[aria-pressed="true"] svg,
+.faq-list details:not([open]) summary span,
+.trial-media .trial-photo, .footer .near-logo {
+  animation-play-state: var(--ambient-play, paused);
+}
+
+.hero .hero-description {
+  max-width: 42ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.63;
+  color: #3e564c;
+}
+.hero .hero-actions :is(.button, .text-link) { font-size: 14px }
+#demo .section-heading p, .swiss-points li p, .project-path p,
+.ability-intro p, .adapt-example p, .faq-list details p, .trial-invite p {
+  font-size: clamp(16px, 1.26vw, 18px);
+  line-height: 1.58;
+}
+#questions .faq-list summary { font-size: clamp(16px, 1.28vw, 18px) }
+#demo .section-heading p, .project-path p, .trial-invite p {
+  color: #3e564c;
+}
+#projet .project-path h3 { font-size: clamp(24px, 2.15vw, 32px) }
+#questions .trial-invite p { max-width: 33ch }
+#demo .demo-music-credit { font-size: 13px }
+
+.motion .m-item { transition-duration: .55s, .64s, .64s, .64s, .35s }
+.motion .m-item:not(.m-in) { translate: 0 24px }
+.motion .m-item.m-copy:not(.m-in) { translate: 0 16px }
+.motion .m-item.m-card:not(.m-in) { translate: 0 28px }
+.motion .m-item.m-card.m-in { scale: none }
+.motion .m-item.m-card:not(.m-in) { scale: .985 }
+.motion .m-line > span {
+  transition-duration: .67s;
+  rotate: 0deg;
+}
+.motion .m-quick { --m-d: 0ms !important }
+.motion .m-item.m-quick, .motion .m-quick .m-line > span { transition: none }
+
+@media (max-width: 600px) {
+  .motion .m-item:not(.m-in) { translate: 0 18px }
+  .motion .m-item.m-card:not(.m-in) { translate: 0 22px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero-screen::after { animation: none }
+  html.motion .m-item, html.motion .m-line > span {
+    opacity: 1;
+    transition: none;
+    translate: none;
+    rotate: none;
+    scale: none;
+  }
+}

@@ -1,70 +1,114 @@
-// Animations au défilement : titres ligne par ligne, apparitions décalées,
-// barre de progression et léger parallaxe. Rien ne s'active si le visiteur
-// demande moins d'animations : le contenu reste alors visible tel quel.
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const $$ = selector => [...document.querySelectorAll(selector)];
+$$('.reveal').forEach(element => element.classList.remove('reveal'));
 
-if (!reduce && 'IntersectionObserver' in window) {
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+if ('IntersectionObserver' in window) {
+  initAmbient();
+  if (!reduced.matches) initReveals();
+}
+
+function initAmbient() {
+  const zones = $$('.hero-scene, .demo-stage, .demo-start-hint, .swiss-card, .project-path, .adapt-options, .faq-list, .trial-media, .footer');
+  const control = document.querySelector('.ambient-toggle');
+  let paused = false;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) target.classList.toggle('ambient-in-view', isIntersecting);
+  }, {threshold: .02});
+  for (const zone of zones) observer.observe(zone);
+
+  function update() {
+    control.hidden = reduced.matches;
+    control.textContent = paused ? 'Reprendre les animations' : 'Mettre les animations en pause';
+    control.setAttribute('aria-pressed', String(paused));
+    document.body.classList.toggle('ambient-paused', paused || reduced.matches || document.hidden);
+  }
+  control.addEventListener('click', () => {
+    paused = !paused;
+    update();
+  });
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+  update();
+}
+
+function initReveals() {
   document.documentElement.classList.add('motion');
-  // Ce fichier remplace le fondu global d'app.js, qui doublerait les effets.
-  $$('.reveal').forEach(el => el.classList.remove('reveal'));
 
-  // Titres : chaque ligne glisse depuis sous sa propre ligne.
-  $$('.hero h1, main h2').forEach(title => {
-    if (title.closest('dialog')) return;
+  for (const title of $$('main h1, main h2')) {
     const lines = title.innerHTML.split(/<br\s*\/?>/i);
-    title.innerHTML = lines.map((line, i) => `<span class="m-line" style="--m-l:${i}"><span>${line}</span></span>`).join('');
+    title.innerHTML = lines.map((line, index) =>
+      `<span class="m-line" style="--m-l:${index}"><span>${line}</span></span>`).join('');
     title.classList.add('m-title');
+  }
+
+  const cards = [
+    '.hero-scene', '.demo-stage', '.swiss-card', '.swiss-seal', '.swiss-points > li',
+    '.project-path > li', '.adapt-options', '.adapt-example', '.adapt-device',
+    '.faq-list > details', '.trial-media',
+  ];
+  const paragraphs = $$('main p').filter(p => !p.closest('#demo-player') && !p.classList.contains('sr-only'));
+  const controls = $$('.hero-actions, .demo-player-controls, .demo-start-hint, .demo-bottom, .project-path a, .trial-invite > .button');
+  const subtitles = $$('main h3').filter(h => !h.closest('#demo-player'));
+  for (const el of $$(cards.join(','))) el.classList.add('m-item', 'm-card');
+  for (const el of [...paragraphs, ...subtitles]) el.classList.add('m-item', 'm-copy');
+  for (const el of controls) el.classList.add('m-item');
+
+  const reveal = (element, delay = 0, quick = false) => {
+    element.style.setProperty('--m-d', `${delay}ms`);
+    if (quick) element.classList.add('m-quick');
+    element.classList.add('m-in');
+    observer.unobserve(element);
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    let visible = 0;
+    for (const {isIntersecting, target} of entries) {
+      if (isIntersecting) reveal(target, Math.min(visible++ * 48, 150));
+    }
+  }, { threshold: .06, rootMargin: '0px 0px -22px 0px' });
+  $$('.m-title, .m-item').forEach(element => observer.observe(element));
+
+  document.addEventListener('focusin', ({target}) => {
+    let element = target;
+    while (element && element !== document.body) {
+      if (element.matches('.m-item:not(.m-in), .m-title:not(.m-in)')) reveal(element, 0, true);
+      element = element.parentElement;
+    }
+  });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) $$('.m-item:not(.m-in), .m-title:not(.m-in)').forEach(el => reveal(el, 0, true));
   });
 
-  // Éléments isolés et groupes dont les enfants arrivent l'un après l'autre.
-  const single = ['.hero-copy > *:not(h1)', '.hero-scene', '.section-kicker', '.intro-grid p', '.editorial-photo', '.section-heading > p', '.ai-copy > p', '.ai-copy > .text-link', '.ai-playground', '.difference-heading > p', '.comparison', '.trust-title > p', '.trust-symbol', '.swiss-card','.project-mark', '.project-grid > div > p', '.project-grid .text-link', '.faq-section > div > p', '.contact-section p', '.contact-section .button', '.email-link'];
-  const groups = ['.promise-strip .wrap', '.two-world-grid', '.difference-list', '.day-grid', '.trust-points', '.swiss-points', '.faq-list', '.phrase-list'];
-  single.forEach(selector => $$(selector).forEach(el => el.classList.add('m-item')));
-  groups.forEach(selector => $$(selector).forEach(group => [...group.children].forEach(child => child.classList.add('m-item'))));
-  $$('.difference-list > article').forEach(el => el.classList.add('m-left'));
-  $$('.day-grid > article, .two-world-grid > .world, .swiss-card').forEach(el => el.classList.add('m-rise'));
-  $$('.project-mark, .trust-symbol').forEach(el => el.classList.add('m-pop'));
-
-  // Les éléments qui entrent ensemble à l'écran se suivent de 90 ms.
-  const observer = new IntersectionObserver(entries => {
-    let order = 0;
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.style.setProperty('--m-d', `${order++ * 90}ms`);
-      entry.target.classList.add('m-in');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$('.m-item, .m-title').forEach(el => observer.observe(el));
-
-  // Barre de progression et parallaxe, calculés une fois par image.
   const bar = document.createElement('div');
   bar.className = 'scroll-progress';
   bar.setAttribute('aria-hidden', 'true');
   document.body.prepend(bar);
+
   const layers = [
-    ['.orbit-one', -60], ['.orbit-two', -100], ['.scene-star', -140],
-    ['.editorial-photo > img', 45], ['.contact-spark', -80], ['.swiss-seal', -24]
-  ].flatMap(([selector, speed]) => $$(selector).map(el => ({ el, speed })));
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-    const phone = innerWidth <= 600, factor = phone ? 0.5 : 1;
-    for (const { el, speed } of layers) {
-      // Sur téléphone, l’étoile du contact chevaucherait le titre.
-      if (phone && el.classList.contains('contact-spark')) { el.style.removeProperty('--m-p'); continue; }
-      const box = el.getBoundingClientRect();
-      if (box.bottom < -200 || box.top > innerHeight + 200) continue;
-      // -1 quand l'élément entre par le bas, 1 quand il sort par le haut.
-      const progress = 1 - (box.top + box.height / 2) / (innerHeight / 2);
-      el.style.setProperty('--m-p', (progress * speed * factor).toFixed(1) + 'px');
+    ['.orbit-one', -60], ['.orbit-two', -100], ['.scene-star', -140], ['.swiss-seal', -24],
+  ].flatMap(([selector, speed]) => $$(selector).map(element => ({element, speed})));
+  let frame = 0;
+  function update() {
+    frame = 0;
+    if (reduced.matches) {
+      layers.forEach(({element}) => element.style.removeProperty('--m-p'));
+      bar.hidden = true;
+      return;
     }
-  };
-  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', request);
+    bar.hidden = false;
+    const height = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${height > 0 ? Math.min(1, scrollY / height) : 0})`;
+    const factor = innerWidth <= 600 ? .5 : 1;
+    for (const {element, speed} of layers) {
+      const box = element.getBoundingClientRect();
+      if (box.bottom < -200 || box.top > innerHeight + 200) continue;
+      const progress = 1 - (box.top + box.height / 2) / (innerHeight / 2);
+      element.style.setProperty('--m-p', `${(progress * speed * factor).toFixed(1)}px`);
+    }
+  }
+  const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener('scroll', queue, {passive:true});
+  addEventListener('resize', queue);
+  reduced.addEventListener('change', queue);
   update();
 }

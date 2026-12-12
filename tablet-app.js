@@ -1,6 +1,7 @@
-// The tablet screens of the demo, drawn like the application (apps/tablet, November 2026):
+// The tablet screens of the demo, drawn like the application (apps/tablet, December 2026):
 // home with three large buttons, then the assistant with its two large answers under each question.
 const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const homeIcon = name => `<svg aria-hidden="true"><use href="assets/tablet-icons.svg#${name}"/></svg>`;
 const DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const face = (size = '') => `<span class="na-face ${size}" aria-hidden="true"><img src="assets/alice-typing.png" alt="" decoding="async"></span>`;
@@ -10,28 +11,39 @@ export function tabletNow(now = new Date()) {
   return { time: `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`, date: `${DAYS[now.getDay()]} ${now.getDate() === 1 ? '1er' : now.getDate()} ${MONTHS[now.getMonth()]}` };
 }
 
-/** The home: time, date and weather in the dark band, then Messages, Musique and Journal. */
+/** The same message tile receives the photo in the film and opens the demo in the hero. */
 export function homeScreen({ received = false, waking = false, now = new Date() } = {}) {
   const today = tabletNow(now);
-  const picture = received
-    ? `<span class="na-picture">${face('na-face-big')}<span class="na-badge">1</span></span>`
-    : `<span class="na-picture na-picture-icon">${icon('people')}</span>`;
-  return `<div class="na na-home" role="img" aria-label="Accueil de la tablette : ${today.time}, ${today.date}, 8 degrés. Trois grands boutons : Messages${received ? ', un nouveau message d’Alice' : ''}, Musique et Journal.">
-    <div class="na-band"><div class="na-clock"><b>${today.time}</b><span>${today.date}</span></div><span class="na-sky">${icon('cloud')}<b>8°</b></span></div>
+  const night = now.getHours() >= 17 || now.getHours() < 8;
+  const degrees = night ? 5 : 8;
+  const badge = received ? '<span class="na-badge">1</span>' : '';
+  const preview = received ? `<span class="na-preview">${face('na-face-small')}
+    <span><span class="na-sender">Alice · 9 h 40</span><span class="na-quote">Les fleurs du jardin sont enfin sorties ! Je t'embrasse.</span></span>
+  </span>` : '';
+  return `<div class="na na-home" role="img" aria-label="Accueil de la tablette, ${today.time}, ${today.date}, ${degrees} degrés. Demain à 16 h, visite de Léa. Messages${received ? ', un nouveau message d’Alice' : ''}, Musique et Journal.">
+    <div class="na-band">
+      <div class="na-clock"><b>${today.time}</b><span class="na-sky">${homeIcon(night ? 'moon' : 'day')}${degrees}°</span></div>
+      <span class="na-date" style="--date-size:${Math.min(8, 174 / today.date.length)}cqw">${today.date}</span>
+      <span class="na-appointment">${homeIcon('agenda')}Demain 16 h · Visite de Léa</span>
+    </div>
     <div class="na-tiles">
-      <div class="na-tile na-messages ${waking ? 'na-waking' : ''}">${picture}<span class="na-word">${icon('chat')}Messages</span></div>
+      <div class="na-tile na-messages ${waking ? 'na-waking' : ''}">
+        <span class="na-word"><span class="na-picture">${homeIcon('messages')}${badge}</span>Messages</span>
+        ${preview}
+      </div>
       <div class="na-row">
-        <div class="na-tile na-music">${icon('music')}<span class="na-word">Musique</span></div>
-        <div class="na-tile na-journal">${icon('paper')}<span class="na-word">Journal</span></div>
+        <div class="na-tile na-music"><span class="na-picture">${homeIcon('music')}</span>Musique</div>
+        <div class="na-tile na-journal"><span class="na-picture">${homeIcon('journal')}</span>Journal</div>
       </div>
     </div>
   </div>`;
 }
 
+
 // The assistant screen of the tablet (AssistantScreen, November 2026): the white card
 // with the portrait and the words, the round cue under it, the two answers, and Quitter across the bottom.
 const quit = `<div class="na-quit"><span class="na-quit-disc">${icon('close')}</span>Quitter</div>`;
-// The other answer (yellow) on the left, the proposed action (green) on the right, the icon above the word.
+// The other answer (outlined) on the left, the proposed action (green) on the right, the icon above the word.
 // Their place stays reserved at the bottom, even when there is no question. A single answer (« Suivante » under a photo)
 // is the proposed action and takes the whole width.
 const choicesBar = choices => `<div class="na-choices"${choices ? ' role="group" aria-label="Les grands boutons de la tablette, qu’elle peut aussi toucher"' : ' aria-hidden="true"'}>${choices ? [[choices[1], 'na-second'], [choices[0], 'na-first']].filter(([choice]) => choice).map(([[label, symbol], tone]) =>

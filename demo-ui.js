@@ -2,7 +2,7 @@ import { FilmPlayer } from './demo-film-player.js?v=20261111-film';
 import { film } from './demo-film.js?v=20261113-music3';
 import { frameDemo } from './demo-navigation.js?v=20261113-music3';
 import { scenarios, seniorLines, tabletChoices, demoPresentation, demoAudioState, aliceTypingAt } from './demo-script.js?v=20261111-film';
-import { homeScreen, assistantScreen } from './tablet-app.js?v=20261202-coherence';
+import { homeScreen, assistantScreen } from './tablet-app.js?v=20261212-tablette';
 import { captionMapping, captionWordAt } from './demo-captions.js';
 import { recordedTimings } from './demo-word-timings-flow.js';
 
@@ -257,7 +257,7 @@ function draw({state, index, total, step, muted}) {
 const hero = $('#hero-screen');
 // The homes show the visitor's time and date, like the tablet.
 function drawHomes() {
-  if (hero) hero.innerHTML = homeScreen({ received: true });
+  if (hero) hero.innerHTML = homeScreen();
   if (snapshot?.state === 'idle') { lastRender = ''; lastScreen = ''; showScreen(homeScreen({ received: false })); }
 }
 setInterval(drawHomes, 30000);

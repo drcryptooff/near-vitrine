@@ -1,29 +1,168 @@
-/* The mini-tablet shows the real application: sizes follow the screen (container units), colours those of apps/tablet. */
-.tablet-screen,.hero-screen.na-host{position:relative;container-type:size;overflow:hidden}
-.na{--na-green:#1e6b4f;--na-violet:#6a3d9a;--na-blue:#1f5a96;--na-night:#0f2a21;--na-ink:#0f2a21;--na-paper:#f8f6f0;--na-gold:#f2b630;--na-yellow:#f4c542;--na-amber:#a97f00;--na-red:#a23d31;
+/* Both mockups use the same frame, measured from the tablet's 800 × 1340 display. */
+.hero-tablet,
+.demo-tablet {
+  --glass-inset: 3% 4.85%;
+  --glass-radius: 4% / 2.4%;
+  position: relative;
+  width: auto;
+  aspect-ratio: 41 / 66;
+  flex-shrink: 0;
+  margin-inline: auto;
+  padding: 0;
+  border-radius: 7% / 4.35%;
+  background: linear-gradient(150deg, #333837, #1d2322 42%, #191e1d);
+  box-shadow:
+    inset 0 0 0 1px #ffffff38,
+    inset 0 0 0 2px #202725,
+    0 2px 0 1px #13201c,
+    0 16px 32px #26372d38;
+}
+
+.hero-tablet::after,
+.demo-tablet::after {
+  content: "";
+  position: absolute;
+  inset: var(--glass-inset);
+  border-radius: var(--glass-radius);
+  box-shadow: 0 0 0 1px #080c0b, inset 0 0 0 1px #ffffff22;
+  pointer-events: none;
+}
+
+.hero-tablet > .camera,
+.demo-tablet > .camera {
+  top: 1.5%;
+  transform: translate(-50%, -50%);
+}
+
+.tablet-screen,
+.hero-screen.na-host {
+  position: absolute;
+  inset: var(--glass-inset);
+  height: auto;
+  padding: 0;
+  border-radius: var(--glass-radius);
+  background: #fbf6ec;
+  container-type: size;
+  overflow: hidden;
+}
+
+@font-face {
+  font-family: "Lexend tablette";
+  src: url("assets/lexend-tablette-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Layout inside the screen follows the display size. */
+.na{--na-green:#1f6b4a;--na-night:#12261e;--na-ink:#15241e;--na-paper:#fbf6ec;--line:#e6dccb;
   position:absolute;inset:0;display:flex;flex-direction:column;background:var(--na-paper);color:var(--na-ink);font-family:var(--sans);text-align:center;overflow:hidden}
 .na svg{width:1em;height:1em;stroke-width:2}
 
-/* Home: dark band, then three large white buttons with a coloured border and icon. */
-.na-band{flex:0 0 20cqh;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:0 5cqw;background:var(--na-night);color:#fff;text-align:left}
-.na-clock{display:flex;flex-direction:column;min-width:0}
-.na-clock b{font-weight:700;font-size:10.5cqh;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
-.na-clock span{font-weight:700;font-size:min(4.4cqh,6.6cqw);line-height:1.25;white-space:nowrap}
-.na-sky{display:flex;align-items:center;gap:1.5cqw;font-size:7.5cqh}.na-sky svg{color:var(--na-gold)}.na-sky b{font-weight:700}
-.na-tiles{flex:1;display:flex;flex-direction:column;gap:3cqh;padding:3.4cqh 4cqw}
-.na-row{flex:1;display:flex;gap:4cqw}
-.na-tile{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqh;min-width:0;border:max(3px,1.4cqw) solid;border-radius:5cqw;background:#fff}
-.na-messages{flex:1.5;border-color:var(--na-green)}.na-music{border-color:var(--na-violet);color:var(--na-violet)}.na-journal{border-color:var(--na-blue);color:var(--na-blue)}
-.na-tile>svg{font-size:13cqh}
-.na-word{display:flex;align-items:center;gap:1.6cqw;color:var(--na-ink);font-weight:700;font-size:min(5.6cqh,8.6cqw);line-height:1.15}
-.na-row .na-word{font-size:min(4.6cqh,7.4cqw)}
-.na-word svg{color:var(--na-green);font-size:1.25em}
-.na-picture{position:relative;display:grid;place-items:center;width:22cqh;height:22cqh}
-.na-picture-icon{font-size:20cqh;color:var(--na-green)}
-.na-face{display:block;flex-shrink:0;width:15cqh;height:15cqh;border-radius:50%;overflow:hidden;background:#f3dfca;border:max(2px,.7cqh) solid var(--na-green)}
-.na-face img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.na-face-big{width:22cqh;height:22cqh}.na-face-small{width:7cqh;height:7cqh;border-width:2px}
-.na-badge{position:absolute;right:-2cqh;top:-1.5cqh;display:grid;place-items:center;min-width:9cqh;height:9cqh;border-radius:5cqh;background:var(--na-gold);border:max(2px,.7cqh) solid #fff;font-weight:700;font-size:5.6cqh;color:var(--na-ink)}
+.na-home {
+  --na-bold: "Lexend tablette", var(--sans);
+}
+.na-home::before {
+  content:"";
+  position:absolute;
+  top:.82cqh;
+  left:42%;
+  width:16%;
+  height:.75cqh;
+  border-radius:1cqh;
+  background:#ffffff73;
+}
+.na-band {
+  flex:0 0 30.8cqh;
+  display:grid;
+  grid-template-rows:12.3cqh 5.7cqh 8cqh;
+  gap:.8cqh;
+  align-content:center;
+  justify-items:start;
+  padding:1cqh 4.5cqw 0;
+  background:var(--na-night);
+  color:white;
+}
+.na-clock {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  line-height:1;
+}
+.na-clock b, .na-sky, .na-date, .na-tile {
+  font-family:var(--na-bold);
+  font-weight:700;
+}
+.na-clock b { font-size:18.75cqw; font-variant-numeric:tabular-nums }
+.na-sky { display:flex; align-items:center; gap:2.2cqw; font-size:12.5cqw }
+.na-sky svg { width:15.5cqw; height:15.5cqw }
+.na-date { font-size:var(--date-size); line-height:1.18; white-space:nowrap; letter-spacing:-.022em }
+.na-appointment {
+  display:flex;
+  align-items:center;
+  gap:3cqw;
+  padding:0 4.5cqw;
+  max-width:100%;
+  border:max(1px,.45cqw) solid #ffffff52;
+  border-radius:10cqw;
+  background:#ffffff1a;
+  font-size:4.4cqw;
+  font-weight:500;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.na-appointment svg { flex:none; width:6.8cqw; height:6.8cqw; color:#f2c66b }
+.na-tiles {
+  flex:1;
+  display:grid;
+  grid-template-rows:minmax(0,3fr) minmax(0,2fr);
+  gap:2.1cqh;
+  padding:1.8cqh 3cqw;
+  min-height:0;
+}
+.na-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3.5cqw; min-height:0 }
+.na-tile {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:1.6cqh;
+  align-items:flex-start;
+  padding:2.15cqh 3.65cqw;
+  border:max(1px,.32cqw) solid var(--line);
+  border-radius:5.4cqw;
+  background:white;
+  font-size:6.4cqw;
+  line-height:1.18;
+}
+.na-messages { padding-inline:4.75cqw }
+.na-messages:has(.na-preview) { justify-content:flex-start }
+.na-row .na-tile { justify-content:space-between }
+.na-word { display:flex; align-items:center; gap:5.4cqw; font-size:9.25cqw }
+.na-picture {
+  --tile-size:15.3cqw;
+  position:relative;
+  display:grid;
+  flex:none;
+  place-items:center;
+  width:var(--tile-size);
+  height:var(--tile-size);
+  border-radius:28%;
+  background:#ddf0e4;
+  color:var(--na-green);
+}
+.na-picture svg { width:56%; height:56% }
+.na-messages .na-picture { --tile-size:32cqw }
+.na-messages:has(.na-preview) .na-picture { --tile-size:14cqw }
+.na-messages:has(.na-preview) .na-word { gap:3.5cqw }
+.na-music .na-picture { color:#c2462a; background:#ffe3cf }
+.na-journal .na-picture { color:#245e9a; background:#dceaf8 }
+.na-badge { position:absolute; right:-2cqw; top:-2cqw; display:grid; place-items:center; width:7cqw; height:7cqw; border-radius:50%; background:#c42f21; border:max(1px,.55cqw) solid white; font-size:4cqw; color:white }
+.na-preview { display:flex; align-items:center; gap:2.3cqw; width:100%; border-radius:3cqw; padding:1.5cqh 2.5cqw; background:#fff4e2; font:400 min(3.15cqh,4.8cqw)/1.29 var(--sans); text-align:left; letter-spacing:0 }
+.na-preview .na-sender { display:block; margin-bottom:.3cqh; color:#8a4b12; font-size:.95em; font-weight:700 }
+.na-preview .na-quote { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden }
+.na-face { display:block; flex:none; border-radius:50%; overflow:hidden; background:#f3dfca }
+.na-face img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; transform:scale(1.7); transform-origin:50% 14% }
+.na-face-small { width:14cqw; height:14cqw }
 
 /* The new message wakes the tablet: Messages glows once, without any finger. */
 .na-waking{animation:na-wake 1.2s ease-out both}
@@ -32,7 +171,7 @@
 /* Assistant (AssistantScreen): white card with portrait and words, round cue, two answers, Quitter at the bottom. */
 .na-assistant{padding:2.2cqh 2.6cqw 1.8cqh;gap:1.4cqh}
 .na-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:2.2cqh}
-.na-card{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:1.2cqh;padding:2.4cqh 4cqw;border-radius:3.4cqw;background:#fff;box-shadow:0 .3cqh 1.4cqh #0f2a210f}
+.na-card{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqh;padding:2.4cqh 4cqw;border-radius:3.4cqw;background:#fff;border:1px solid var(--line)}
 .na-assistant .assistant-words{margin:0;font-family:var(--sans);font-weight:400;font-size:min(4.6cqh,7.6cqw);line-height:1.3;color:var(--na-ink)}
 .na-assistant .spoken-current{font-weight:600;text-decoration:underline;text-decoration-thickness:max(1px,.25cqh);text-underline-offset:.12em}
 .na-person{display:flex;flex-direction:column;align-items:center;gap:.6cqh}
@@ -53,14 +192,15 @@
 .na-choice{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqh;padding:0 1.5cqw;border-radius:2.6cqh;border:max(2px,.45cqh) solid;font-weight:700;font-size:min(3.8cqh,5.4cqw);line-height:1.1}
 .na-choice svg{font-size:1.15em;stroke-width:2.4}
 .na-first{background:var(--na-green);border-color:var(--na-green);color:#fff}
-.na-second{background:var(--na-yellow);border-color:#7a5c00;color:var(--na-ink)}
+.na-second{background:white;border-color:var(--na-ink);color:var(--na-ink)}
 /* The answers wait for the end of the assistant's sentence. */
 .demo-player[data-answers=wait] .na-choices{visibility:hidden}
 
-/* Quitter: as large as an answer, full width, white with a thick red outline and a red disc. */
-.na-quit{flex:0 0 10cqh;display:flex;align-items:center;justify-content:center;gap:2.4cqw;border:max(2px,.45cqh) solid var(--na-red);border-radius:2.6cqh;background:#fff;color:var(--na-red);font-weight:600;font-size:min(3.6cqh,5.6cqw)}
-.na-quit-disc{display:grid;place-items:center;width:5cqh;height:5cqh;border-radius:50%;background:var(--na-red);color:#fff;font-size:3cqh}
-.na-quit-disc svg{stroke-width:3}
+.na-quit { flex:0 0 10cqh; display:flex; align-items:center; justify-content:center; gap:2.4cqw; border-radius:2.6cqh; background:#e9e4da; color:var(--na-ink); font-weight:700; font-size:min(3.6cqh,5.6cqw) }
+.na-quit-disc { display:grid; place-items:center; font-size:1.25em }
+.na-choices { margin-bottom:1.3cqh }
+.demo-player[data-answers=shown] .na-choice { animation:choice-in .22s ease-out both }
+@keyframes choice-in { from { opacity:0; transform:translateY(.8cqh) } to { opacity:1; transform:none } }
 
 /* The microphone (ListeningCue): dark green disc, white mic; three rings open and vibrate while Jeanne speaks. */
 .na-mic{position:relative;display:grid;place-items:center;width:15cqh;height:15cqh}

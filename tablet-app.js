@@ -5,7 +5,13 @@ const homeIcon = name => `<svg aria-hidden="true"><use href="assets/tablet-icons
 const sunIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>';
 const DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const face = (size = '') => `<span class="na-face ${size}" aria-hidden="true"><img src="assets/alice-typing.png" alt="" decoding="async"></span>`;
+const contacts = {
+  alice: { name: 'Alice', from: 'd’Alice', portrait: 'assets/alice-typing.png' },
+  thomas: { name: 'Thomas', from: 'de Thomas', portrait: 'assets/thomas-avatar.webp' },
+};
+const demoMessage = { sender: 'alice', time: '9 h 40', text: "Les fleurs du jardin sont enfin sorties ! Je t'embrasse." };
+const face = (size = '', sender = 'alice') => `<span class="na-face ${size} na-face-${sender}" aria-hidden="true"><img src="${contacts[sender].portrait}" alt="" decoding="async"></span>`;
+const escapeText = value => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
 /** Today as the tablet shows it: « 9:41 » and « Mardi 4 novembre ». */
 export function tabletNow(now = new Date()) {
@@ -13,24 +19,32 @@ export function tabletNow(now = new Date()) {
 }
 
 /** The same message tile receives the photo in the film and opens the demo in the hero. */
-export function homeScreen({ received = false, waking = false, now = new Date(), sunny = false } = {}) {
+export function homeScreen({
+  received = false, waking = false, now = new Date(), sunny = false,
+  message = received ? demoMessage : null, showNotices = false, reminder = false,
+} = {}) {
   const today = tabletNow(now);
   const night = now.getHours() >= 17 || now.getHours() < 8;
   const degrees = night && !sunny ? 5 : 8;
-  const badge = received ? '<span class="na-badge">1</span>' : '';
-  const preview = received ? `<span class="na-preview">${face('na-face-small')}
-    <span><span class="na-sender">Alice · 9 h 40</span><span class="na-quote">Les fleurs du jardin sont enfin sorties ! Je t'embrasse.</span></span>
+  const sender = message && contacts[message.sender];
+  const badge = sender ? '<span class="na-badge">1</span>' : '';
+  const preview = sender ? `<span class="na-preview">${face('na-face-small', message.sender)}
+    <span><span class="na-sender">${sender.name}${message.time ? ` · ${escapeText(message.time)}` : ''}</span><span class="na-quote">${escapeText(message.text)}</span></span>
   </span>` : '';
-  return `<div class="na na-home" role="img" aria-label="Accueil de la tablette, ${today.time}, ${today.date}, ${degrees} degrés. Demain à 16 h, visite de Léa. Messages${received ? ', un nouveau message d’Alice' : ''}, Musique et Journal.">
+  const label = (className, mark = '') => `<span class="na-word ${className}"><span class="na-picture">${homeIcon('messages')}${mark}</span>Messages</span>`;
+  const notice = showNotices && !!sender;
+  return `<div class="na na-home" role="img" aria-label="Accueil de la tablette, ${today.time}, ${today.date}, ${degrees} degrés. Demain à 16 h, visite de Léa. Messages${sender ? `, un nouveau message ${sender.from}` : ''}, Musique et Journal.">
     <div class="na-band">
       <div class="na-clock"><b>${today.time}</b><span class="na-sky">${sunny ? sunIcon : homeIcon(night ? 'moon' : 'day')}${degrees}°</span></div>
       <span class="na-date" style="--date-size:${Math.min(8, 174 / today.date.length)}cqw">${today.date}</span>
       <span class="na-appointment">${homeIcon('agenda')}Demain 16 h · Visite de Léa</span>
+      ${reminder ? `<span class="na-agenda-alert" aria-hidden="true">${homeIcon('agenda')}<span><b>Visite de Léa</b><span>Demain · 16 h</span></span></span>` : ''}
     </div>
     <div class="na-tiles">
-      <div class="na-tile na-messages ${waking ? 'na-waking' : ''}">
-        <span class="na-word"><span class="na-picture">${homeIcon('messages')}${badge}</span>Messages</span>
-        ${preview}
+      <div class="na-tile na-messages${waking ? ' na-waking' : ''}${notice ? ' na-notice-tile' : ''}">
+        ${notice
+          ? `${label('na-idle-word')}<span class="na-message-layer">${label('', badge)}${preview}</span>`
+          : label('', badge) + preview}
       </div>
       <div class="na-row">
         <div class="na-tile na-music"><span class="na-picture">${homeIcon('music')}</span>Musique</div>

@@ -17,6 +17,217 @@
 .ambient-in-view { --ambient-play: running }
 .ambient-paused .ambient-in-view { --ambient-play: paused }
 
+/* Sample notifications are confined to the tablet on the landing page. */
+#hero-screen .na-face-thomas { background: #dceadf }
+#hero-screen .na-face-thomas img {
+  transform: scale(1.2);
+  transform-origin: 50% 22%;
+  object-position: center;
+}
+#hero-screen .na-notice-tile {
+  position: relative;
+  justify-content: center;
+  overflow: hidden;
+  border-color: #83aa96;
+  transition: border-color 360ms ease-out;
+}
+#hero-screen[data-notice-phase="leaving"] .na-notice-tile { border-color: var(--line, #dadfce) }
+#hero-screen .na-notice-tile .na-idle-word { gap: 5.4cqw }
+#hero-screen .na-notice-tile .na-idle-word .na-picture { --tile-size: 32cqw }
+#hero-screen .na-message-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.7cqh;
+  padding: 2.15cqh 4.75cqw;
+}
+#hero-screen .na-message-layer .na-preview {
+  min-height: 26cqw;
+  padding: 1.65cqh 2.8cqw;
+  gap: 3cqw;
+  font-size: 6.25cqw;
+  line-height: 1.19;
+}
+#hero-screen .na-message-layer .na-sender {
+  font-size: .9em;
+  margin-bottom: .6cqh;
+}
+#hero-screen .na-message-layer .na-face-small { width: 18cqw; height: 18cqw }
+
+#hero-screen .na-band > :is(.na-appointment, .na-agenda-alert) { grid-area: 3 / 1 }
+#hero-screen .na-agenda-alert {
+  z-index: 1;
+  align-self: stretch;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 3.2cqw;
+  padding: 0 4.2cqw;
+  border-radius: 5cqw;
+  background: #f3cc7c;
+  box-shadow: inset 0 0 0 1px #ecc46d;
+  color: #28271c;
+  text-align: left;
+  line-height: 1.07;
+}
+#hero-screen .na-agenda-alert svg {
+  flex: none;
+  width: 8.5cqw;
+  height: 8.5cqw;
+  color: #89652d;
+}
+#hero-screen .na-agenda-alert b { display: block; font-size: 6.5cqw }
+#hero-screen .na-agenda-alert span span { display: block; font-size: 4.9cqw }
+
+#hero-screen[data-notice-phase="arriving"] :is(.na-message-layer, .na-agenda-alert) {
+  animation: notice-in 460ms cubic-bezier(.2,.75,.22,1) both;
+  animation-play-state: var(--ambient-play, paused);
+}
+#hero-screen[data-notification="message"][data-notice-phase="arriving"] .na-idle-word,
+#hero-screen[data-notification="agenda"][data-notice-phase="arriving"] .na-appointment {
+  animation: notice-idle-out 240ms ease-out both;
+  animation-play-state: var(--ambient-play, paused);
+}
+#hero-screen[data-notice-phase="leaving"] :is(.na-message-layer, .na-agenda-alert) {
+  animation: notice-out 390ms cubic-bezier(.4,0,.6,1) both;
+  animation-play-state: var(--ambient-play, paused);
+}
+#hero-screen[data-notification="message"][data-notice-phase="leaving"] .na-idle-word,
+#hero-screen[data-notification="agenda"][data-notice-phase="leaving"] .na-appointment {
+  animation: notice-idle-in 250ms ease-out 140ms both;
+  animation-play-state: var(--ambient-play, paused);
+}
+@keyframes notice-in {
+  from { opacity: 0; translate: 0 2.2cqh; scale: .975 }
+  to { opacity: 1; translate: 0 0; scale: 1 }
+}
+@keyframes notice-out {
+  from { opacity: 1; translate: 0 0; scale: 1 }
+  to { opacity: 0; translate: 0 -1.8cqh; scale: .985 }
+}
+@keyframes notice-idle-out { to { opacity: 0 } }
+@keyframes notice-idle-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes tablet-notice-buzz {
+  0%, 100% { translate: 0 0 }
+  12% { translate: -2.2px 0 }
+  26% { translate: 2.2px 0 }
+  43% { translate: -1.6px 0 }
+  59% { translate: 1px 0 }
+  76% { translate: -.5px 0 }
+}
+
+.hero .hero-tablet { transform: rotate(var(--tablet-tilt, -7deg)) }
+.hero-particles { display: none }
+@media (max-width: 600px) {
+  .hero .hero-tablet { --tablet-tilt: -5deg }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hero-scene {
+    --tablet-lift: -18px;
+    --tablet-shadow-y: 220px;
+    --tablet-float-period: 6.4s;
+  }
+  .hero .hero-scene::before {
+    content: "";
+    position: absolute;
+    top: calc(50% + var(--tablet-shadow-y));
+    left: calc(50% + 12px);
+    width: min(52%, 270px);
+    height: 33px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse closest-side, #293f3261, #293f321f 53%, transparent);
+    translate: -50% -50%;
+    pointer-events: none;
+    animation: floating-shadow var(--tablet-float-period) ease-in-out infinite;
+    animation-play-state: var(--ambient-play, paused);
+  }
+  .hero-particles {
+    display: block;
+    position: absolute;
+    inset: 5% 0 6%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hero-particles span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size, 4px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #7b9f87;
+    opacity: 0;
+    animation: particle-rise var(--period, 10s) linear var(--delay) infinite;
+    animation-play-state: var(--ambient-play, paused);
+  }
+  .hero-particles span:nth-child(odd) { background: #bb9463 }
+  .hero-particles span:nth-child(1) { --x: 13%; --y: 34%; --delay: -3s; --size: 5px }
+  .hero-particles span:nth-child(2) { --x: 8%; --y: 60%; --delay: -6s; --period: 12s }
+  .hero-particles span:nth-child(3) { --x: 17%; --y: 79%; --delay: -1s; --size: 3px }
+  .hero-particles span:nth-child(4) { --x: 29%; --y: 19%; --delay: -8s; --period: 13s }
+  .hero-particles span:nth-child(5) { --x: 79%; --y: 22%; --delay: -6s; --size: 5px }
+  .hero-particles span:nth-child(6) { --x: 88%; --y: 40%; --delay: -8s; --period: 11s }
+  .hero-particles span:nth-child(7) { --x: 92%; --y: 66%; --delay: -2s; --size: 3px }
+  .hero-particles span:nth-child(8) { --x: 78%; --y: 85%; --delay: -5s; --period: 14s }
+  .hero .hero-tablet {
+    box-shadow:
+      inset 0 0 0 1px #ffffff38,
+      inset 0 0 0 2px #202725,
+      0 2px 0 1px #13201c,
+      0 11px 27px #26372d25;
+    animation: tablet-float var(--tablet-float-period) ease-in-out infinite;
+    animation-play-state: var(--ambient-play, paused);
+  }
+  @supports (animation-composition: add) {
+    .hero .hero-tablet:has(#hero-screen[data-notice-phase="arriving"]) {
+      animation-name: tablet-float, tablet-notice-buzz;
+      animation-duration: var(--tablet-float-period), 360ms;
+      animation-timing-function: ease-in-out, linear;
+      animation-iteration-count: infinite, 1;
+      animation-composition: replace, add;
+    }
+  }
+  .hero .hero-tablet:focus-visible,
+  .hero .hero-scene:has(.hero-tablet:focus-visible)::before {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .hero .hero-tablet:hover,
+    .hero .hero-scene:has(.hero-tablet:hover)::before {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes tablet-float {
+    0%, 100% { translate: 0 -2px }
+    50% { translate: 0 var(--tablet-lift) }
+  }
+  @keyframes particle-rise {
+    from { translate: 0 12px; opacity: 0 }
+    25%, 65% { opacity: .64 }
+    to { translate: 0 -22px; opacity: 0 }
+  }
+  @keyframes floating-shadow {
+    0%, 100% { scale: .91 .85; opacity: .87 }
+    50% { scale: 1.10 1.12; opacity: .48 }
+  }
+  @media (max-width: 800px) {
+    .hero .hero-scene {
+      --tablet-lift: -15px;
+      --tablet-shadow-y: 203px;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero .hero-scene {
+      --tablet-lift: -12px;
+      --tablet-shadow-y: 156px;
+    }
+    .hero .hero-scene::before { height: 25px }
+  }
+}
+
 .hero .star-one {
   animation: star-drift 11s ease-in-out infinite;
 }

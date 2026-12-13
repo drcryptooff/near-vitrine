@@ -2,7 +2,7 @@ import { FilmPlayer } from './demo-film-player.js?v=20261111-film';
 import { film } from './demo-film.js?v=20261113-music3';
 import { frameDemo } from './demo-navigation.js?v=20261113-music3';
 import { scenarios, seniorLines, tabletChoices, demoPresentation, demoAudioState, aliceTypingAt } from './demo-script.js?v=20261111-film';
-import { homeScreen, assistantScreen } from './tablet-app.js?v=20261212-soleil';
+import { homeScreen, assistantScreen } from './tablet-app.js?v=20261212-notices';
 import { captionMapping, captionWordAt } from './demo-captions.js';
 import { recordedTimings } from './demo-word-timings-flow.js';
 
@@ -255,9 +255,30 @@ function draw({state, index, total, step, muted}) {
 }
 
 const hero = $('#hero-screen');
+let heroNotification = null;
+function drawHero() {
+  if (!hero) return;
+  hero.innerHTML = homeScreen({
+    sunny: true, showNotices: true, message: heroNotification?.message,
+    reminder: heroNotification?.kind === 'agenda',
+  });
+}
+export function setHeroNotification(notification, phase = 'arriving') {
+  if (!hero) return;
+  const changed = heroNotification !== notification;
+  heroNotification = notification;
+  if (notification) {
+    hero.dataset.notification = notification.kind;
+    hero.dataset.noticePhase = phase;
+  } else {
+    delete hero.dataset.notification;
+    delete hero.dataset.noticePhase;
+  }
+  if (changed) drawHero();
+}
 // The homes show the visitor's time and date, like the tablet.
 function drawHomes() {
-  if (hero) hero.innerHTML = homeScreen({ sunny: true });
+  drawHero();
   if (snapshot?.state === 'idle') { lastRender = ''; lastScreen = ''; showScreen(homeScreen({ received: false })); }
 }
 setInterval(drawHomes, 30000);

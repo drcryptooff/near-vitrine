@@ -1,3 +1,5 @@
+import { setHeroNotification } from './demo-ui.js?v=20261212-notices';
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const $$ = selector => [...document.querySelectorAll(selector)];
 $$('.reveal').forEach(element => element.classList.remove('reveal'));
@@ -10,9 +12,11 @@ if ('IntersectionObserver' in window) {
 function initAmbient() {
   const zones = $$('.hero-scene, .demo-stage, .demo-start-hint, .swiss-card, .project-path, .adapt-options, .faq-list, .trial-media, .footer');
   const control = document.querySelector('.ambient-toggle');
+  const hero = document.querySelector('.hero-scene');
   let paused = false;
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) target.classList.toggle('ambient-in-view', isIntersecting);
+    syncNotifications();
   }, {threshold: .02});
   for (const zone of zones) observer.observe(zone);
 
@@ -21,6 +25,7 @@ function initAmbient() {
     control.textContent = paused ? 'Reprendre les animations' : 'Mettre les animations en pause';
     control.setAttribute('aria-pressed', String(paused));
     document.body.classList.toggle('ambient-paused', paused || reduced.matches || document.hidden);
+    syncNotifications();
   }
   control.addEventListener('click', () => {
     paused = !paused;
@@ -28,6 +33,50 @@ function initAmbient() {
   });
   document.addEventListener('visibilitychange', update);
   reduced.addEventListener('change', update);
+
+  // Rotate short sample messages and the occasional calendar reminder.
+  const examples = [
+    { kind: 'message', message: { sender: 'thomas', text: 'Je passe dimanche, maman.' } },
+    { kind: 'message', message: { sender: 'alice', text: 'Je pense à toi.' } },
+    { kind: 'agenda' },
+    { kind: 'message', message: { sender: 'thomas', text: 'Je t’apporte du gâteau.' } },
+    { kind: 'message', message: { sender: 'alice', text: 'On s’appelle ce soir ?' } },
+    { kind: 'agenda' },
+  ];
+  let activeNotice = null;
+  let leaving = false;
+  let shown = 0;
+  let noticeTimer;
+  function syncNotifications() {
+    const inView = hero.classList.contains('ambient-in-view');
+    if (!inView || paused || reduced.matches || document.hidden) {
+      clearTimeout(noticeTimer);
+      noticeTimer = undefined;
+      if (reduced.matches && activeNotice) {
+        activeNotice = null;
+        leaving = false;
+        setHeroNotification(null);
+      }
+      return;
+    }
+    if (noticeTimer !== undefined) return;
+    const delay = leaving ? 440 : activeNotice ? 5200 : shown === 0 ? 2800 : 8200;
+    noticeTimer = setTimeout(() => {
+      noticeTimer = undefined;
+      if (!activeNotice) {
+        activeNotice = examples[shown++ % examples.length];
+        setHeroNotification(activeNotice);
+      } else if (!leaving) {
+        leaving = true;
+        setHeroNotification(activeNotice, 'leaving');
+      } else {
+        activeNotice = null;
+        leaving = false;
+        setHeroNotification(null);
+      }
+      syncNotifications();
+    }, delay);
+  }
   update();
 }
 

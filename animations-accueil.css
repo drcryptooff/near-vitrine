@@ -108,15 +108,6 @@
 }
 @keyframes notice-idle-out { to { opacity: 0 } }
 @keyframes notice-idle-in { from { opacity: 0 } to { opacity: 1 } }
-@keyframes tablet-notice-buzz {
-  0%, 100% { translate: 0 0 }
-  12% { translate: -2.2px 0 }
-  26% { translate: 2.2px 0 }
-  43% { translate: -1.6px 0 }
-  59% { translate: 1px 0 }
-  76% { translate: -.5px 0 }
-}
-
 .hero .hero-tablet { transform: rotate(var(--tablet-tilt, -7deg)) }
 .hero-particles { display: none }
 @media (max-width: 600px) {
@@ -181,14 +172,11 @@
     animation: tablet-float var(--tablet-float-period) ease-in-out infinite;
     animation-play-state: var(--ambient-play, paused);
   }
-  @supports (animation-composition: add) {
-    .hero .hero-tablet:has(#hero-screen[data-notice-phase="arriving"]) {
-      animation-name: tablet-float, tablet-notice-buzz;
-      animation-duration: var(--tablet-float-period), 360ms;
-      animation-timing-function: ease-in-out, linear;
-      animation-iteration-count: infinite, 1;
-      animation-composition: replace, add;
-    }
+  .hero .hero-tablet:has(#hero-screen[data-notice-phase="arriving"]) {
+    animation-name: tablet-float, tablet-notice-settle;
+    animation-duration: var(--tablet-float-period), 340ms;
+    animation-timing-function: ease-in-out, cubic-bezier(.2,.65,.35,1);
+    animation-iteration-count: infinite, 1;
   }
   .hero .hero-tablet:focus-visible,
   .hero .hero-scene:has(.hero-tablet:focus-visible)::before {
@@ -203,6 +191,11 @@
   @keyframes tablet-float {
     0%, 100% { translate: 0 -2px }
     50% { translate: 0 var(--tablet-lift) }
+  }
+  /* The float owns translate, so the arrival can dip without restarting it. */
+  @keyframes tablet-notice-settle {
+    0%, 100% { transform: rotate(var(--tablet-tilt, -7deg)) }
+    30% { transform: translateY(3px) rotate(var(--tablet-tilt, -7deg)) }
   }
   @keyframes particle-rise {
     from { translate: 0 12px; opacity: 0 }

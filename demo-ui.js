@@ -1,5 +1,5 @@
 import { FilmPlayer } from './demo-film-player.js?v=20261111-film';
-import { film } from './demo-film.js?v=20261113-music3';
+import { film } from './demo-film.js?v=20261214-musique';
 import { frameDemo } from './demo-navigation.js?v=20261113-music3';
 import { scenarios, seniorLines, tabletChoices, demoPresentation, demoAudioState, aliceTypingAt } from './demo-script.js?v=20261111-film';
 import { homeScreen, assistantScreen } from './tablet-app.js?v=20261212-notices';

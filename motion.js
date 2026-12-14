@@ -1,4 +1,4 @@
-import { setHeroNotification } from './demo-ui.js?v=20261212-notices';
+import { setHeroNotification } from './demo-ui.js?v=20261214-musique';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const $$ = selector => [...document.querySelectorAll(selector)];

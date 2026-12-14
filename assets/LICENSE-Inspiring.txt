@@ -1,0 +1,14 @@
+"Inspiring Corporate" (Inspirational Background Music), MUSIC4VIDEO
+Royalty-free background music, credit given to MUSIC4VIDEO.
+
+Source file supplied by the Near team on 14 December 2026, titled
+"ROYALTY FREE Inspirational Background Music | Inspiring Corporate Royalty
+Free Music | MUSIC4VIDEO" (MP3, 2:55, 44.1 kHz stereo).
+
+Changes for the Near demo: an excerpt of approximately 58 seconds, volume
+reduced, fade-in and fade-out, mixed with the existing fictional voices
+and effects, encoded as a mono 24 kHz MP3. This credit does not imply
+endorsement of Near by the artist.
+
+The original source file is kept in apps/showcase/assets/music/inspiring.mp3.
+Only the combined film track and this notice are included in the public build.

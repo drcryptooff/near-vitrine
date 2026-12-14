@@ -1,4 +1,4 @@
-import { pauseDemo } from './demo-ui.js?v=20261212-notices';
+import { pauseDemo } from './demo-ui.js?v=20261214-musique';
 import { setupDemoNavigation } from './demo-navigation.js?v=20261113-music3';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
